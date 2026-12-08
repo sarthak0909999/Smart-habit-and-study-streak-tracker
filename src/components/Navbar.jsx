@@ -1,18 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Flame, 
-  Shield, 
-  Volume2, 
-  VolumeX, 
-  Sun, 
-  Moon, 
-  Sparkles, 
-  CheckCircle2, 
-  RotateCcw,
-  Menu,
-  X
-} from 'lucide-react';
+import { Flame, Shield, Volume2, VolumeX, Sun, Moon, Sparkles, Menu, X, ChevronDown } from 'lucide-react';
 import { sounds } from '../utils/soundEffects';
+
+const GROUPS = [
+  { name: 'Today', href: '#dashboard', items: [] },
+  { name: 'Study', href: '#pomodoro', items: [{ name: 'Focus sessions', href: '#pomodoro' }, { name: 'Habits', href: '#habits' }] },
+  { name: 'Body', href: '#fitness', items: [{ name: 'Fitness & steps', href: '#fitness' }, { name: 'Nutrition', href: '#nutrition' }] },
+  { name: 'Progress', href: '#analytics', items: [{ name: 'Analytics', href: '#analytics' }, { name: 'Campus ranks', href: '#leaderboard' }] },
+];
 
 export const Navbar = ({
   streakCount,
@@ -28,190 +23,195 @@ export const Navbar = ({
 }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [openGroup, setOpenGroup] = useState(null);
+  const [openMobileGroup, setOpenMobileGroup] = useState(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 80);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 60);
+    handleScroll();
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { name: 'Overview', href: '#dashboard' },
-    { name: 'Study & Pomodoro', href: '#pomodoro' },
-    { name: 'Academic Tasks', href: '#habits' },
-    { name: 'Fitness & Steps', href: '#fitness' },
-    { name: 'Diet & Macros', href: '#nutrition' },
-    { name: 'Analytics', href: '#analytics' },
-    { name: 'Campus Ranks', href: '#leaderboard' },
-  ];
+  const over = !scrolled; // sitting on the dark cinematic hero
 
   const handleNavClick = (href) => {
     sounds.playClick();
     setMobileMenuOpen(false);
+    setOpenGroup(null);
+    window.history.pushState(null, '', href);
     const element = document.querySelector(href);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
+      const heading = element.querySelector('h2,h3') || element;
+      heading.setAttribute?.('tabindex', '-1');
+      heading.focus?.({ preventScroll: true });
     }
   };
 
   return (
-    <header 
-      className={`sticky top-0 z-50 transition-all duration-300 ${
-        scrolled 
-          ? 'bg-[#070A12]/95 backdrop-blur-md shadow-lg border-b border-white/10' 
-          : 'bg-[#070A12]/80 backdrop-blur-md border-b border-white/5'
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        scrolled || mobileMenuOpen
+          ? 'bg-ivory/90 dark:bg-charcoal/90 backdrop-blur-md border-b border-black/[0.06] dark:border-white/10'
+          : 'bg-transparent border-b border-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-        {/* Brand Logo */}
-        <a 
-          href="#"
-          onClick={() => sounds.playClick()}
-          className="flex items-center gap-3 group focus:outline-none"
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[76px] flex items-center justify-between gap-4">
+        <a
+          href="#top"
+          onClick={(e) => { e.preventDefault(); sounds.playClick(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+          className="flex items-center gap-3 group shrink-0"
         >
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-emerald-400 p-0.5 shadow-md group-hover:scale-105 transition-transform">
-            <div className="w-full h-full bg-slate-900 rounded-[10px] flex items-center justify-center">
-              <Flame className="w-5 h-5 text-emerald-400 fill-emerald-400" />
-            </div>
-          </div>
-          <div>
-            <div className="flex items-center gap-1.5">
-              <span className="font-extrabold text-base sm:text-lg tracking-tight text-white">
-                Smart Life
-              </span>
-              <span className="px-1.5 py-0.5 text-[10px] font-bold tracking-wider uppercase rounded bg-indigo-950 text-indigo-300 border border-indigo-800/50">
-                OS
-              </span>
-            </div>
-            <p className="text-[11px] text-slate-400 -mt-1 hidden sm:block">
-              Habit & Productivity Tracker
-            </p>
-          </div>
+          <span className="w-9 h-9 rounded-full bg-sage flex items-center justify-center transition-transform group-hover:-translate-y-0.5">
+            <Flame className="w-4 h-4 text-charcoal" />
+          </span>
+          <span className="leading-none">
+            <span className={`font-display text-xl tracking-[-0.02em] ${over ? (isDarkMode ? 'text-ivory' : 'text-charcoal') : 'text-charcoal dark:text-ivory'}`}>Synopsis</span>
+            <span className={`block font-mono text-[10px] tracking-[0.2em] uppercase mt-1 hidden sm:block ${over ? (isDarkMode ? 'text-ivory/50' : 'text-[#6E6A5C]') : 'text-[--muted]'}`}>
+              Personal life os
+            </span>
+          </span>
         </a>
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-300">
-          {navLinks.map((link) => (
-            <button
-              key={link.name}
-              onClick={() => handleNavClick(link.href)}
-              className="px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/70 transition-colors"
+        <nav className="hidden xl:flex items-center gap-1" aria-label="Sections">
+          {GROUPS.map((group) => (
+            <div
+              key={group.name}
+              className="relative"
+              onMouseEnter={() => group.items.length && setOpenGroup(group.name)}
+              onMouseLeave={() => setOpenGroup(null)}
             >
-              {link.name}
-            </button>
+              <button
+                onClick={() => group.items.length ? setOpenGroup(openGroup === group.name ? null : group.name) : handleNavClick(group.href)}
+                onFocus={() => group.items.length && setOpenGroup(group.name)}
+                aria-expanded={group.items.length ? openGroup === group.name : undefined}
+                className={`flex items-center gap-1 px-3 py-2 rounded-full text-[13px] font-semibold transition-colors focus-visible:outline-none ${
+                  over ? (isDarkMode ? 'text-ivory/80 hover:text-ivory' : 'text-charcoal/80 hover:text-charcoal') : 'text-charcoal/70 dark:text-ivory/70 hover:text-charcoal dark:hover:text-ivory'
+                }`}
+              >
+                {group.name}
+                {group.items.length > 0 && <ChevronDown className="w-3 h-3" />}
+              </button>
+              {group.items.length > 0 && openGroup === group.name && (
+                <div className="absolute top-full left-0 pt-2 w-52">
+                  <div className="rounded-2xl border border-black/[0.06] dark:border-white/10 bg-ivory dark:bg-[#1F221D] p-1.5 shadow-card dark:shadow-card-dark">
+                    {group.items.map((item) => (
+                      <button
+                        key={item.href}
+                        onClick={() => handleNavClick(item.href)}
+                        className="w-full text-left px-3 py-2 rounded-xl text-[13px] font-medium text-charcoal dark:text-ivory hover:bg-sage/15 focus-visible:outline-none"
+                      >
+                        {item.name}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
           ))}
         </nav>
 
-        {/* Header Right Actions */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          {/* Live Streak Pill */}
-          <div 
-            title="Current Streak Count (Active)"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-950/70 text-emerald-300 border border-emerald-800/80 text-xs font-bold shadow-sm"
-          >
-            <Flame className="w-3.5 h-3.5 fill-emerald-400 text-emerald-400 animate-pulse" />
+        <div className="flex items-center gap-1 sm:gap-1.5">
+          <div className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-charcoal text-ivory dark:bg-ivory dark:text-charcoal font-mono text-xs font-bold" title="Current streak">
+            <Flame className="w-3.5 h-3.5 text-sage" />
             <span>{streakCount}d</span>
           </div>
-
-          {/* Grace Days Shield Pill */}
-          <div 
-            title={`${graceDays} Grace Day Shields Available to Protect Your Streak`}
-            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-950/70 text-amber-300 border border-amber-800/80 text-xs font-semibold shadow-sm"
-          >
-            <Shield className="w-3.5 h-3.5 text-amber-400 fill-amber-400/20" />
-            <span>{graceDays} Grace</span>
+          <div className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-sage/40 text-sage-deep dark:text-sage-mid font-mono text-xs font-semibold" title={`${graceDays} grace shields available`}>
+            <Shield className="w-3.5 h-3.5" />
+            <span>{graceDays}</span>
           </div>
 
-          {/* Sound Toggle */}
           <button
-            onClick={() => {
-              const next = !soundEnabled;
-              setSoundEnabled(next);
-              sounds.toggleSound(next);
-              sounds.playClick();
-            }}
-            className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/80 transition-colors"
-            title={soundEnabled ? "Mute interactive sounds" : "Enable sound effects"}
+            onClick={() => { const next = !soundEnabled; setSoundEnabled(next); sounds.toggleSound(next); if (next) sounds.playClick(); }}
+            className={`p-2.5 rounded-full transition-colors focus-visible:outline-none ${over ? (isDarkMode ? 'text-ivory/80 hover:bg-ivory/10' : 'text-charcoal/70 hover:bg-[#141413]/5') : 'text-charcoal/70 dark:text-ivory/70 hover:bg-black/[0.04] dark:hover:bg-white/10'}`}
+            title={soundEnabled ? 'Mute sound' : 'Enable sound'}
+            aria-label={soundEnabled ? 'Mute sound' : 'Enable sound'}
           >
-            {soundEnabled ? <Volume2 className="w-4 h-4 text-emerald-400" /> : <VolumeX className="w-4 h-4 text-slate-400" />}
+            {soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
           </button>
 
-          {/* Dark Mode Indicator / Toggle */}
-          <div
-            className="hidden sm:flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 text-xs font-mono"
-            title="Dark Theme Active Across All Pages"
-          >
-            <Moon className="w-3.5 h-3.5 text-indigo-400 fill-indigo-400/30" />
-            <span className="text-[10px] uppercase tracking-wider text-slate-400">Dark</span>
-          </div>
-
-          {/* Presentation Demo Preset Reset Button */}
           <button
-            onClick={() => {
-              sounds.playStreak();
-              onResetDemoData();
-            }}
-            className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-indigo-700 bg-indigo-50 dark:bg-indigo-950/70 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 border border-indigo-200/80 dark:border-indigo-800/80 rounded-lg transition-colors"
-            title="Load Academic Presentation Demo state"
+            onClick={() => { sounds.playClick(); setIsDarkMode(!isDarkMode); }}
+            className={`p-2.5 rounded-full transition-colors focus-visible:outline-none ${over ? (isDarkMode ? 'text-ivory/80 hover:bg-ivory/10' : 'text-charcoal/70 hover:bg-[#141413]/5') : 'text-charcoal/70 dark:text-ivory/70 hover:bg-black/[0.04] dark:hover:bg-white/10'}`}
+            title={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+            aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
           >
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Demo State</span>
+            {isDarkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
 
-          {/* Student Avatar button */}
           <button
-            onClick={() => {
-              sounds.playClick();
-              onOpenProfile();
-            }}
-            className="flex items-center gap-2 p-1 pl-1.5 pr-2 rounded-full border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-colors group"
+            onClick={() => { sounds.playStreak(); onResetDemoData(); }}
+            className={`hidden xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-full border font-bold text-xs uppercase tracking-[0.08em] transition-colors focus-visible:outline-none ${
+              over ? 'text-ivory border-ivory/25 hover:bg-ivory/10' : 'text-charcoal dark:text-ivory border-black/10 dark:border-white/15 hover:bg-black/[0.04] dark:hover:bg-white/5'
+            }`}
+            title="Reload demo data"
           >
-            <img 
-              src={profile?.avatar || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80"}
-              alt="Profile"
-              className="w-7 h-7 rounded-full object-cover ring-2 ring-emerald-500"
+            <Sparkles className="w-3.5 h-3.5 text-sage" />
+            <span>Demo</span>
+          </button>
+
+          <button
+            onClick={() => { sounds.playClick(); onOpenProfile(); }}
+            className={`flex items-center gap-2 p-1 pr-2 rounded-full border transition-colors focus-visible:outline-none ${over ? (isDarkMode ? 'border-ivory/25 hover:border-ivory/60' : 'border-black/10 hover:border-[#141413]/40') : 'border-black/10 dark:border-white/10 hover:border-sage'}`}
+            aria-label="Open profile"
+          >
+            <img
+              src={profile?.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80'}
+              alt=""
+              className="w-7 h-7 rounded-full object-cover"
             />
-            <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 hidden xl:inline">
+            <span className={`text-xs font-bold hidden 2xl:inline max-w-[90px] truncate ${over ? 'text-ivory' : 'text-charcoal dark:text-ivory'}`}>
               {profile?.name?.split(' ')[0]}
             </span>
           </button>
 
-          {/* Mobile hamburger */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className={`xl:hidden p-2.5 rounded-full transition-colors focus-visible:outline-none ${over ? (isDarkMode ? 'text-ivory hover:bg-ivory/10' : 'text-charcoal hover:bg-[#141413]/5') : 'text-charcoal dark:text-ivory hover:bg-black/[0.04] dark:hover:bg-white/10'}`}
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#0B0F19] border-b border-slate-800 px-4 pt-3 pb-6 space-y-2">
-          {navLinks.map((link) => (
+        <div className="xl:hidden bg-ivory dark:bg-charcoal border-b border-black/[0.06] dark:border-white/10 px-4 pt-2 pb-5 max-h-[80vh] overflow-y-auto">
+          <div className="grid grid-cols-2 gap-2">
+            {GROUPS.map((group) => (
+              <div key={group.name}>
+                <button
+                  onClick={() => group.items.length ? setOpenMobileGroup(openMobileGroup === group.name ? null : group.name) : handleNavClick(group.href)}
+                  aria-expanded={group.items.length ? openMobileGroup === group.name : undefined}
+                  className="w-full text-left px-3 py-3 rounded-2xl text-sm font-semibold text-charcoal dark:text-ivory bg-stone-soft/60 dark:bg-white/[0.04] flex items-center justify-between focus-visible:outline-none"
+                >
+                  <span>{group.name}</span>
+                  {group.items.length > 0 && <ChevronDown className={`w-3.5 h-3.5 transition-transform ${openMobileGroup === group.name ? 'rotate-180' : ''}`} />}
+                </button>
+                {group.items.length > 0 && openMobileGroup === group.name && (
+                  <div className="mt-1 space-y-1 pl-2">
+                    {group.items.map((item) => (
+                      <button
+                        key={item.href}
+                        onClick={() => handleNavClick(item.href)}
+                        className="w-full text-left px-3 py-2 rounded-xl text-[13px] font-medium text-charcoal/70 dark:text-ivory/70 hover:bg-sage/15 focus-visible:outline-none"
+                      >
+                        {item.name}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+          <div className="mt-4 flex items-center justify-between gap-3">
+            <span className="font-mono text-xs text-[--muted]">PROGRESS <span className="text-sage-deep dark:text-sage-mid font-bold">{overallProgress}%</span></span>
             <button
-              key={link.name}
-              onClick={() => handleNavClick(link.href)}
-              className="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 flex items-center justify-between"
+              onClick={() => { sounds.playStreak(); onResetDemoData(); setMobileMenuOpen(false); }}
+              className="text-xs font-bold uppercase tracking-[0.08em] text-charcoal dark:text-ivory px-3 py-2 rounded-full border border-black/10 dark:border-white/15 focus-visible:outline-none"
             >
-              <span>{link.name}</span>
-              <span className="text-xs text-indigo-400">→</span>
-            </button>
-          ))}
-          <div className="pt-3 border-t border-slate-800 flex items-center justify-between">
-            <span className="text-xs text-slate-400">Presentation Ready</span>
-            <button
-              onClick={() => {
-                sounds.playStreak();
-                onResetDemoData();
-                setMobileMenuOpen(false);
-              }}
-              className="text-xs font-semibold text-indigo-400 px-3 py-1.5 rounded-md bg-indigo-950 border border-indigo-800"
-            >
-              Reload Demo State
+              Reload demo
             </button>
           </div>
         </div>

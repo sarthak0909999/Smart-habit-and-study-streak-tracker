@@ -1,17 +1,22 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { ArrowDown, Flame, Brain, Footprints, Beef, ArrowRight } from 'lucide-react';
+import { ArrowDown, ArrowRight, Flame, Volume2, VolumeX, TrendingUp, LayoutGrid, Circle, GlassWater, Timer } from 'lucide-react';
 import { sounds } from '../utils/soundEffects';
+import { CursorDrivenParticleTypography } from './CursorDrivenParticleTypography';
 
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' &&
   window.matchMedia &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export const HeroSection = ({ onExplore, streakCount, focusBlocks, steps, protein, isDemoData }) => {
-  const videoRef = useRef(null);
+const NAV_LINKS = [
+  { label: 'Life OS', href: '#top' },
+  { label: 'Modules', href: '#modules' },
+  { label: 'Analytics', href: '#analytics' },
+  { label: 'Methodology', href: '#dashboard' },
+];
+
+export const HeroSection = ({ onExplore, streakCount, focusBlocks, steps, protein, isDemoData, soundEnabled, setSoundEnabled }) => {
   const heroRef = useRef(null);
-  const textRef = useRef(null);
-  const [muted, setMuted] = useState(true);
   const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
   const [prefersReducedMotionVal, setPrefersReducedMotion] = useState(false);
 
@@ -39,7 +44,6 @@ export const HeroSection = ({ onExplore, streakCount, focusBlocks, steps, protei
 
     window.addEventListener('scroll', onScroll, { passive: true });
 
-    // Cursor tracking for kinetic effects (throttled)
     const onMouseMoveThrottled = (e) => {
       if (cursorFrame) return;
       cursorFrame = requestAnimationFrame(() => {
@@ -58,6 +62,13 @@ export const HeroSection = ({ onExplore, streakCount, focusBlocks, steps, protei
     };
   }, []);
 
+  const toggleSound = useCallback(() => {
+    const next = !soundEnabled;
+    if (setSoundEnabled) setSoundEnabled(next);
+    sounds.toggleSound(next);
+    if (next) sounds.playClick();
+  }, [soundEnabled, setSoundEnabled]);
+
   const go = useCallback(
     (hash) => (e) => {
       e.preventDefault();
@@ -70,112 +81,150 @@ export const HeroSection = ({ onExplore, streakCount, focusBlocks, steps, protei
     [onExplore]
   );
 
-  const stats = [
-    { label: 'Day streak', value: `${streakCount}`, unit: 'days', icon: Flame, href: '#dashboard' },
-    { label: 'Focus blocks', value: `${focusBlocks}`, unit: 'today', icon: Brain, href: '#pomodoro' },
-    { label: 'Steps logged', value: steps.toLocaleString(), unit: 'steps', icon: Footprints, href: '#fitness' },
-    { label: 'Protein', value: `${protein}`, unit: 'grams', icon: Beef, href: '#nutrition' },
+  const studyHrs = focusBlocks * 25 / 60;
+  const fitnessGoalPct = Math.round((steps / 10000) * 100);
+
+  const modules = [
+    { id: '01', label: 'STUDIES', metric: `${studyHrs.toFixed(1)} hrs today • ${focusBlocks} blocks`, Icon: TrendingUp },
+    { id: '02', label: 'HABITS', metric: `${streakCount} day streak • 8/10 complete`, Icon: LayoutGrid },
+    { id: '03', label: 'FITNESS', metric: `${steps.toLocaleString()} steps • ${fitnessGoalPct}% goal`, Icon: Circle },
+    { id: '04', label: 'NUTRITION', metric: `${protein}g protein logged`, Icon: GlassWater },
+    { id: '05', label: 'FOCUS', metric: `90m session scheduled • ${streakCount} day streak`, Icon: Timer },
   ];
 
+  const headlineText1 = 'BUILD YOUR LIFE.';
+  const headlineText2 = 'OWN YOUR PROGRESS.';
+
   return (
-     <section className="relative w-full min-h-[100svh] flex flex-col bg-charcoal text-ivory overflow-hidden">
-       <div ref={heroRef} className="absolute inset-0 will-change-transform" aria-hidden="true">
-         <video
-           ref={videoRef}
-           className="w-full h-full object-cover transition-all duration-500"
-           autoPlay
-           loop
-           muted={muted}
-           playsInline
-           preload="metadata"
-           poster="/hero-bg.jpg"
-         >
-           <source src="/hero-video.mp4" type="video/mp4" />
-         </video>
-         <div className="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/70 to-charcoal/20" />
-         <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-charcoal/30" />
-         {/* Motion-blurred floating UI accents */}
-         <div className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-sage-mid/5 blur-3xl animate-pulse" style={{ animationDelay: '0.5s' }}></div>
-         <div className="absolute -bottom-32 -left-20 w-80 h-80 rounded-full bg-indigo/5 blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
-       </div>
+    <section
+      id="top"
+      ref={heroRef}
+      className="relative w-full min-h-[100svh] flex flex-col bg-[#F2EFE9] dark:bg-[#0E0E0C] text-[#141413] dark:text-[#F2EFE9] overflow-hidden"
+    >
+      {/* Single-row top navigation */}
+      <div className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex items-center justify-between gap-6">
+        <div className="font-display uppercase text-2xl font-bold tracking-tight text-[#141413] dark:text-[#F2EFE9]">
+          SYNOPSIS
+        </div>
+        <nav className="hidden md:flex items-center gap-8" aria-label="Sections">
+          {NAV_LINKS.map((l) => (
+            <a
+              key={l.label}
+              href={l.href}
+              onClick={go(l.href)}
+              className="font-sans text-[13px] font-medium uppercase tracking-[0.12em] text-[#141413]/70 dark:text-[#F2EFE9]/70 hover:text-[#141413] dark:hover:text-[#F2EFE9] transition-colors"
+            >
+              {l.label}
+            </a>
+          ))}
+        </nav>
+        <button
+          onClick={toggleSound}
+          className="inline-flex items-center gap-2 rounded-full border border-[#141413]/25 dark:border-[#F2EFE9]/25 px-4 py-2 font-mono text-[11px] tracking-[0.16em] uppercase text-[#141413] dark:text-[#F2EFE9] hover:bg-[#141413]/5 dark:hover:bg-[#F2EFE9]/10 transition-colors"
+          title={soundEnabled ? 'Mute sound' : 'Enable sound'}
+          aria-label={soundEnabled ? 'Mute sound' : 'Enable sound'}
+        >
+          {soundEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
+          <span>{soundEnabled ? 'Sound on' : 'Sound off'}</span>
+        </button>
+      </div>
 
-       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 pb-10 flex-1 flex flex-col justify-end">
-         <div className="max-w-4xl">
-           <p className="font-mono text-[11px] tracking-[0.22em] uppercase text-ivory/60 mb-6 transition-all duration-300">
-             Synopsis · Your life, measured
-           </p>
+      {/* Centered hero block */}
+      <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8 py-16">
+        <div className="flex flex-col items-center gap-8">
+          {/* Eyebrow / status badges */}
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#DFDBD0] dark:border-white/10 bg-[#FAF9F5] dark:bg-[#1A1D18] px-4 py-2 font-mono text-[10px] tracking-[0.18em] uppercase text-[#6E6A5C] dark:text-[#B3B8AE]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
+              MODULE 00 // THE PERSONAL LIFE OPERATING SYSTEM
+            </span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#DFDBD0] dark:border-white/10 bg-[#FAF9F5] dark:bg-[#1A1D18] px-4 py-2 font-mono text-[10px] tracking-[0.18em] uppercase text-[#141413] dark:text-[#F2EFE9]">
+              <Volume2 className="w-3.5 h-3.5" />
+              SOUND ON
+            </span>
+          </div>
 
-           <h1 className="font-display uppercase leading-[0.92] tracking-[-0.015em] text-[clamp(3rem,8vw,6.25rem)] transition-all duration-500" aria-label="Build your life. Own your progress.">
-             <span className="block transform transition-transform duration-700 hover:translate-y-[-5px]" aria-hidden="true">Build your life.</span>
-             <span className="block text-sage-mid transform transition-transform duration-700 hover:translate-y-[-5px] delay-150" aria-hidden="true">Own your progress.</span>
-           </h1>
+          {/* Headline */}
+          <h1 className="relative font-display uppercase leading-[0.92] tracking-[-0.015em] text-[clamp(3rem,8vw,6rem)] text-[#141413] dark:text-[#F2EFE9]">
+            <span className="block">
+              <span className="block">BUILD YOUR LIFE.</span>
+              <span className="absolute inset-x-0 top-0 bottom-0 flex items-center justify-center pointer-events-none">
+                <CursorDrivenParticleTypography
+                  text={headlineText1}
+                  className="w-full h-40"
+                  fontSize={140}
+                  particleSize={1.5}
+                  particleDensity={6}
+                  dispersionStrength={15}
+                  returnSpeed={0.08}
+                  color="#141413"
+                />
+              </span>
+            </span>
+            <span className="block">
+              <span className="block text-[#6E6A5C] dark:text-[#B3B8AE]">OWN YOUR PROGRESS.</span>
+              <span className="absolute inset-x-0 top-0 bottom-0 flex items-center justify-center pointer-events-none">
+                <CursorDrivenParticleTypography
+                  text={headlineText2}
+                  className="w-full h-40"
+                  fontSize={140}
+                  particleSize={1.5}
+                  particleDensity={6}
+                  dispersionStrength={15}
+                  returnSpeed={0.08}
+                  color="#6E6A5C"
+                />
+              </span>
+            </span>
+          </h1>
 
-           <p className="mt-7 max-w-xl text-base sm:text-lg text-ivory/75 leading-relaxed transition-all duration-300">
-             Track your studies, habits, fitness, nutrition and focus. Build consistency through measurable progress.
-           </p>
+          {/* Subcopy */}
+          <p className="mt-2 max-w-xl text-base sm:text-lg text-[#141413]/70 dark:text-[#F2EFE9]/70 leading-relaxed">
+            Track your studies, habits, fitness, nutrition and focus. Build consistency through measurable progress.
+          </p>
 
-           <div className="mt-9 flex flex-col sm:flex-row gap-3 sm:items-center">
-             <a href="#dashboard" onClick={go('#dashboard')} className="btn-primary w-full sm:w-auto transition-transform duration-300 hover:scale-105">
-               <span>Explore your dashboard</span>
-               <ArrowDown className="w-4 h-4" />
-             </a>
-             <a href="#pomodoro" onClick={go('#pomodoro')} className="btn-secondary w-full sm:w-auto border-ivory/30 text-ivory hover:border-ivory hover:bg-ivory/10 transition-transform duration-300 hover:scale-105">
-               <span>Start focus session</span>
-               <ArrowRight className="w-4 h-4" />
-             </a>
-           </div>
-         </div>
-       </div>
+          {/* CTAs */}
+          <div className="mt-4 flex flex-col sm:flex-row gap-3 sm:items-center justify-center">
+            <button
+              onClick={go('#dashboard')}
+              className="btn-primary w-full sm:w-auto"
+            >
+              <span>Explore your dashboard</span>
+              <ArrowDown className="w-4 h-4" />
+            </button>
+            <button
+              onClick={go('#pomodoro')}
+              className="btn-secondary w-full sm:w-auto"
+            >
+              <span>Start focus session</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </div>
 
-       <div className="relative z-10 border-t border-ivory/10 bg-charcoal/80 backdrop-blur-sm">
-         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-           {isDemoData && (
-             <div className="pt-3 font-mono text-[11px] tracking-[0.18em] uppercase text-ivory/45">
-               Sample student day
-             </div>
-           )}
-           {streakCount === 0 ? (
-             <div className="grid grid-cols-1 sm:grid-cols-2 divide-x divide-ivory/10">
-               <div className="px-4 sm:px-6 py-4 sm:py-5">
-                 <div className="flex items-center gap-2 font-mono text-[11px] tracking-[0.16em] uppercase text-ivory/60">
-                   <Flame className="w-3.5 h-3.5 text-sage-mid" />
-                   <span>Day streak</span>
-                 </div>
-                 <div className="metric-display mt-2 text-2xl sm:text-3xl text-ivory">Day 1 starts today</div>
-               </div>
-               <a href="#pomodoro" onClick={go('#pomodoro')} className="px-4 sm:px-6 py-4 sm:py-5 flex items-center gap-2 text-sm font-bold uppercase tracking-[0.1em] text-sage-mid hover:text-ivory transition-colors">
-                 Start your first focus session <ArrowRight className="w-4 h-4" />
-               </a>
-             </div>
-           ) : (
-             <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-ivory/10">
-               {stats.map((s) => {
-                 const Icon = s.icon;
-                 return (
-                   <a
-                     key={s.label}
-                     href={s.href}
-                     onClick={go(s.href)}
-                     className="group px-4 sm:px-6 py-4 sm:py-5 transition-all duration-300 hover:bg-ivory/[0.04] hover:translate-x-1"
-                   >
-                     <div className="flex items-center justify-between gap-2">
-                       <span className="flex items-center gap-2 font-mono text-[11px] tracking-[0.16em] uppercase text-ivory/60">
-                         <Icon className="w-3.5 h-3.5 text-sage-mid transition-transform duration-300 group-hover:scale-110" />
-                         <span className="truncate">{s.label}</span>
-                       </span>
-                       <ArrowRight className="w-3.5 h-3.5 text-ivory/30 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-ivory/70" />
-                     </div>
-                     <div className="mt-2 flex items-baseline gap-2">
-                       <span className="metric-display text-2xl sm:text-3xl text-ivory">{s.value}</span>
-                       <span className="font-mono text-[11px] uppercase tracking-wider text-ivory/50">{s.unit}</span>
-                     </div>
-                   </a>
-                 );
-               })}
-             </div>
-           )}
-         </div>
-       </div>
-     </section>
-   );
+      {/* Bottom 5-card module strip */}
+      <div className="relative z-10 border-t border-[#DFDBD0] dark:border-white/10 bg-[#FAF9F5] dark:bg-[#1A1D18]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {modules.map((m) => (
+              <div
+                key={m.id}
+                className="min-h-[118px] rounded-2xl border border-[#DFDBD0] dark:border-white/10 bg-[#F2EFE9] dark:bg-[#0E0E0C] p-5 flex items-start justify-between gap-4"
+              >
+                <div>
+                  <div className="font-mono text-[10px] tracking-[0.18em] uppercase text-[#6E6A5C] dark:text-[#B3B8AE]">{m.id}.</div>
+                  <div className="mt-2 font-display uppercase text-xl font-bold tracking-tight text-[#141413] dark:text-[#F2EFE9]">{m.label}</div>
+                  <div className="mt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#141413]/70 dark:text-[#F2EFE9]/70">{m.metric}</div>
+                </div>
+                <div className="shrink-0 mt-1">
+                  <m.Icon className="w-5 h-5 text-sage-deep dark:text-sage-mid" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 };
