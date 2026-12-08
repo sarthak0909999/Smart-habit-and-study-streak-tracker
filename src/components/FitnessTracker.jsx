@@ -233,7 +233,7 @@ export const FitnessTracker = ({ fitness, analytics, streakEngine, onAddSteps, o
           </button>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-6">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-5 pt-6">
           {/* Steps — refined ring, exact %, clickable detail */}
           <div className="lg:col-span-6 panel-flat p-6 flex flex-col">
             <div className="flex items-center justify-between mb-5">
