@@ -14,86 +14,86 @@ const scrollToSection = (hash) => {
 
 export const Footer = () => {
   return (
-    <footer className="w-full bg-slate-900 text-charcoal/50 py-12 border-t border-slate-800">
+    <footer className="w-full bg-[#F2EFE9] dark:bg-[#0E0E0C] text-[#141413] dark:text-[#F2EFE9] py-12 border-t border-[#DFDBD0] dark:border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-slate-800">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-[#DFDBD0] dark:border-white/10">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-emerald-400 p-0.5 shadow-md">
-              <div className="w-full h-full bg-charcoal rounded-[10px] flex items-center justify-center">
-                <Flame className="w-4 h-4 text-emerald-400 fill-sage-mid" />
+            <div className="w-9 h-9 rounded-xl bg-[#8D9B83] dark:bg-sage-mid p-0.5 shadow-md">
+              <div className="w-full h-full bg-[#141413] dark:bg-[#F2EFE9] rounded-[10px] flex items-center justify-center">
+                <Flame className="w-4 h-4 text-[#F2EFE9] dark:text-[#141413]" />
               </div>
             </div>
             <div>
-              <span className="font-extrabold text-base text-white tracking-tight">
+              <span className="font-extrabold text-base text-[#141413] dark:text-[#F2EFE9] tracking-tight">
                 Smart Life & Habit Tracker
               </span>
-              <p className="text-xs text-charcoal/50">
+              <p className="text-xs text-[#6E6A5C] dark:text-[#B3B8AE]">
                 The Daily Operating System for High-Performing University Students
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-6 text-xs text-slate-300">
+          <div className="flex flex-wrap items-center gap-6 text-xs font-mono tracking-[0.12em] uppercase text-[#6E6A5C] dark:text-[#B3B8AE]">
             <a 
               href="#dashboard" 
               onClick={(e) => { e.preventDefault(); scrollToSection('#dashboard'); }}
-              className="hover:text-emerald-400 transition-colors"
+              className="hover:text-[#141413] dark:hover:text-[#F2EFE9] transition-colors"
             >
               Dashboard
             </a>
             <a 
               href="#pomodoro" 
               onClick={(e) => { e.preventDefault(); scrollToSection('#pomodoro'); }}
-              className="hover:text-indigo-400 transition-colors"
+              className="hover:text-[#141413] dark:hover:text-[#F2EFE9] transition-colors"
             >
               Pomodoro
             </a>
             <a 
               href="#habits" 
               onClick={(e) => { e.preventDefault(); scrollToSection('#habits'); }}
-              className="hover:text-emerald-400 transition-colors"
+              className="hover:text-[#141413] dark:hover:text-[#F2EFE9] transition-colors"
             >
               Habit Checklist
             </a>
             <a 
               href="#fitness" 
               onClick={(e) => { e.preventDefault(); scrollToSection('#fitness'); }}
-              className="hover:text-sage-mid transition-colors"
+              className="hover:text-[#141413] dark:hover:text-[#F2EFE9] transition-colors"
             >
               Fitness & Steps
             </a>
             <a 
               href="#nutrition" 
               onClick={(e) => { e.preventDefault(); scrollToSection('#nutrition'); }}
-              className="hover:text-emerald-400 transition-colors"
+              className="hover:text-[#141413] dark:hover:text-[#F2EFE9] transition-colors"
             >
               Diet & Nutrition
             </a>
             <a 
               href="#analytics" 
               onClick={(e) => { e.preventDefault(); scrollToSection('#analytics'); }}
-              className="hover:text-indigo-400 transition-colors"
+              className="hover:text-[#141413] dark:hover:text-[#F2EFE9] transition-colors"
             >
               Analytics
             </a>
             <a 
               href="#leaderboard" 
               onClick={(e) => { e.preventDefault(); scrollToSection('#leaderboard'); }}
-              className="hover:text-sage-mid transition-colors"
+              className="hover:text-[#141413] dark:hover:text-[#F2EFE9] transition-colors"
             >
               Campus League
             </a>
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-charcoal/60">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] font-mono tracking-[0.16em] uppercase text-[#6E6A5C] dark:text-[#B3B8AE]">
           <div className="flex items-center gap-2">
-            <GraduationCap className="w-4 h-4 text-indigo-400" />
+            <GraduationCap className="w-4 h-4 text-[#8D9B83] dark:text-sage-mid" />
             <span>Designed for University Academic Presentation Demos • Built with React & Vite</span>
           </div>
 
-          <p className="italic text-charcoal/50 text-center sm:text-right">
+          <p className="italic text-[#6E6A5C] dark:text-[#B3B8AE] text-center sm:text-right">
             "Consistency is what transforms ordinary habits into extraordinary success"
           </p>
         </div>
