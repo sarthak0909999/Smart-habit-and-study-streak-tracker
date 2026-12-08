@@ -1,12 +1,13 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { ArrowDown, ArrowRight, Volume2, VolumeX } from 'lucide-react';
 import { sounds } from '../utils/soundEffects';
-import { CursorDrivenParticleTypography } from './CursorDrivenParticleTypography';
 
-const prefersReducedMotion = () =>
-  typeof window !== 'undefined' &&
-  window.matchMedia &&
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NAV_LINKS = [
+  { label: 'Life OS', href: '#top' },
+  { label: 'Modules', href: '#modules' },
+  { label: 'Analytics', href: '#analytics' },
+  { label: 'Methodology', href: '#dashboard' },
+];
 
 const MODULES = [
   { id: '01', label: 'STUDIES', metric: '4.2 hrs today • 18 cards reviewed', icon: 'chart' },
@@ -17,34 +18,6 @@ const MODULES = [
 ];
 
 export const HeroSection = ({ onExplore, soundEnabled, setSoundEnabled }) => {
-  const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
-  const [prefersReducedMotionVal, setPrefersReducedMotion] = useState(false);
-
-  useEffect(() => {
-    if (prefersReducedMotion()) {
-      setPrefersReducedMotion(true);
-      return;
-    }
-    setPrefersReducedMotion(false);
-
-    let cursorFrame = null;
-
-    const onMouseMoveThrottled = (e) => {
-      if (cursorFrame) return;
-      cursorFrame = requestAnimationFrame(() => {
-        cursorFrame = null;
-        setCursorPos({ x: e.clientX, y: e.clientY });
-      });
-    };
-
-    window.addEventListener('mousemove', onMouseMoveThrottled, { passive: true });
-
-    return () => {
-      window.removeEventListener('mousemove', onMouseMoveThrottled);
-      if (cursorFrame) cancelAnimationFrame(cursorFrame);
-    };
-  }, []);
-
   const toggleSound = useCallback(() => {
     const next = !soundEnabled;
     if (setSoundEnabled) setSoundEnabled(next);
@@ -63,9 +36,6 @@ export const HeroSection = ({ onExplore, soundEnabled, setSoundEnabled }) => {
     []
   );
 
-  const headlineText1 = 'BUILD YOUR LIFE.';
-  const headlineText2 = 'OWN YOUR PROGRESS.';
-
   return (
     <section id="top" className="relative w-full min-h-[100svh] flex flex-col bg-[#F2EFE9] dark:bg-[#0E0E0C] text-[#141413] dark:text-[#F2EFE9] overflow-hidden">
       {/* Eyebrow / status badges */}
@@ -81,40 +51,12 @@ export const HeroSection = ({ onExplore, soundEnabled, setSoundEnabled }) => {
       </div>
 
       {/* Centered hero block */}
-      <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 pb-16">
+      <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8 pt-20 sm:pt-28 pb-16">
         <div className="flex flex-col items-center gap-8">
           {/* Headline */}
-          <h1 className="relative w-full max-w-4xl font-display uppercase leading-[0.92] tracking-[-0.015em] text-[clamp(3rem,8vw,6rem)] text-[#141413] dark:text-[#F2EFE9]">
-            <span className="block relative">
-              <span className="block">BUILD YOUR LIFE.</span>
-              <span className="absolute inset-x-0 top-0 bottom-0 flex items-center justify-center pointer-events-none">
-                <CursorDrivenParticleTypography
-                  text={headlineText1}
-                  className="w-full h-40"
-                  fontSize={140}
-                  particleSize={1.5}
-                  particleDensity={6}
-                  dispersionStrength={15}
-                  returnSpeed={0.08}
-                  color="#141413"
-                />
-              </span>
-            </span>
-            <span className="block relative">
-              <span className="block text-[#6E6A5C] dark:text-[#B3B8AE]">OWN YOUR PROGRESS.</span>
-              <span className="absolute inset-x-0 top-0 bottom-0 flex items-center justify-center pointer-events-none">
-                <CursorDrivenParticleTypography
-                  text={headlineText2}
-                  className="w-full h-40"
-                  fontSize={140}
-                  particleSize={1.5}
-                  particleDensity={6}
-                  dispersionStrength={15}
-                  returnSpeed={0.08}
-                  color="#6E6A5C"
-                />
-              </span>
-            </span>
+          <h1 className="relative w-full max-w-4xl font-display uppercase leading-[1] tracking-[-0.02em] text-[clamp(2.5rem,7vw,5rem)] text-[#141413] dark:text-[#F2EFE9]">
+            <span className="block">BUILD YOUR LIFE.</span>
+            <span className="block text-[#6E6A5C] dark:text-[#B3B8AE]">OWN YOUR PROGRESS.</span>
           </h1>
 
           {/* Subcopy */}
@@ -123,7 +65,7 @@ export const HeroSection = ({ onExplore, soundEnabled, setSoundEnabled }) => {
           </p>
 
           {/* CTAs */}
-          <div className="mt-4 flex flex-col sm:flex-row gap-3 sm:items-center justify-center">
+          <div className="mt-6 flex flex-col sm:flex-row gap-3 sm:items-center justify-center">
             <button
               onClick={go('#dashboard')}
               className="inline-flex items-center justify-center gap-2 rounded-full bg-[#141413] text-[#F2EFE9] px-6 py-3.5 font-bold text-sm tracking-[0.1em] uppercase transition-all duration-300 hover:bg-[#2A2A28] focus-visible:outline-none"
