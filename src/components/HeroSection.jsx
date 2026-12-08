@@ -204,7 +204,7 @@ export const HeroSection = ({ onExplore, streakCount, focusBlocks, steps, protei
       </div>
 
       {/* Bottom 5-card module strip */}
-      <div className="relative z-10 border-t border-[#DFDBD0] dark:border-white/10 bg-[#FAF9F5] dark:bg-[#1A1D18]">
+      <div id="modules" className="relative z-10 border-t border-[#DFDBD0] dark:border-white/10 bg-[#FAF9F5] dark:bg-[#1A1D18]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {modules.map((m) => (
