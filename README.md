@@ -41,10 +41,10 @@ npm run preview -- --port 5173 --host
 ## 📱 Features
 
 1. **Cinematic Hero Section**:
-   - High-performance ambient background video (`/hero-video.mp4`) with motion blur sprinting athletes.
-   - Clean, unobstructed center view.
-   - Motivational Quote: *"Consistency is what transforms ordinary habits into extraordinary success"*.
-   - Dedicated Action Deck below the video with **"Enter Daily Dashboard"** and **"Launch Pomodoro"** buttons.
+   - Full-screen runner photograph served locally at 720, 1200 and 1800px (`public/hero-720.jpg`, `hero-1200.jpg`, `hero-1800.jpg`) with a poster gradient fallback.
+   - Headline: **"Build the day. Keep the streak."** with a one-line explanation of grace days.
+   - Two in-page links: **"Open your dashboard"** and **"Go to focus timer"**, plus a sound toggle.
+   - Live stat rail shows streak, focus blocks, steps and protein, labelled as a sample day until you log your own data.
 
 2. **Streak Engine & Grace-Day Concept**:
    - Visual flame counter (14-day streak).
