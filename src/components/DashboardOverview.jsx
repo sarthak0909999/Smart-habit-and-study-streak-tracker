@@ -1,19 +1,79 @@
 import React from 'react';
-import { 
-  Flame, 
-  Shield, 
-  ShieldAlert, 
-  CheckCircle2, 
-  Clock, 
-  Dumbbell, 
-  Footprints, 
-  Utensils, 
-  TrendingUp, 
-  Award,
+import {
+  Flame,
+  Shield,
+  CheckCircle2,
+  Clock,
+  Footprints,
+  Utensils,
   Zap,
-  Info
+  Award,
+  ArrowUpRight,
+  Activity,
+  CalendarDays
 } from 'lucide-react';
 import { sounds } from '../utils/soundEffects';
+
+const ProgressRing = ({ value, size = 76, stroke = 6, className = '', trackClass = '', ringClass = '' }) => {
+  const radius = (size - stroke) / 2;
+  const circumference = 2 * Math.PI * radius;
+  const offset = circumference - (Math.min(100, Math.max(0, value)) / 100) * circumference;
+  return (
+    <div className={`relative ${className}`} style={{ width: size, height: size }}>
+      <svg width={size} height={size} className="-rotate-90">
+        <circle cx={size / 2} cy={size / 2} r={radius} fill="none" strokeWidth={stroke} className={trackClass} stroke="currentColor" />
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          fill="none"
+          strokeWidth={stroke}
+          strokeLinecap="round"
+          className={ringClass}
+          stroke="currentColor"
+          strokeDasharray={circumference}
+          strokeDashoffset={offset}
+          style={{ transition: 'stroke-dashoffset 700ms cubic-bezier(0.22,1,0.36,1)' }}
+        />
+      </svg>
+    </div>
+  );
+};
+
+const MetricTile = ({ eyebrow, icon: Icon, tone, value, sub, percent, foot, footValue, actionLabel, onAction }) => (
+  <div className="group relative rounded-2xl border border-black/5 dark:border-white/10 bg-[#FAF9F5] dark:bg-[#1F221D] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-amber-400/50 dark:hover:border-amber-400/40 hover:shadow-card dark:hover:shadow-card-dark">
+    <div className="flex items-center justify-between mb-6">
+      <span className="label-mono">{eyebrow}</span>
+      <span className={`p-2 rounded-lg ${tone.iconBg}`}>
+        <Icon className={`w-4 h-4 ${tone.icon}`} />
+      </span>
+    </div>
+
+    <div className="flex items-baseline gap-2">
+      <span className="font-display text-3xl sm:text-[2.1rem] leading-none tracking-wide text-charcoal dark:text-ivory">{value}</span>
+      {sub && <span className="text-xs font-mono uppercase tracking-wider text-charcoal/60 dark:text-ivory/60">{sub}</span>}
+    </div>
+
+    <div className="mt-4 h-1.5 w-full rounded-full bg-slate-900/[0.07] dark:bg-white/10 overflow-hidden">
+      <div className={`h-full rounded-full ${tone.bar}`} style={{ width: `${Math.min(100, Math.max(0, percent))}%`, transition: 'width 700ms cubic-bezier(0.22,1,0.36,1)' }} />
+    </div>
+
+    <div className="mt-3 flex items-center justify-between text-[11px] font-mono">
+      <span className="text-charcoal/60 dark:text-ivory/60 truncate pr-2">{foot}</span>
+      <span className={`${tone.text} font-bold shrink-0`}>{footValue}</span>
+    </div>
+
+    {actionLabel && (
+      <button
+        onClick={onAction}
+        className="mt-4 inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.12em] text-charcoal/60 dark:text-ivory/60 hover:text-sage-deep dark:hover:text-sage-mid transition-colors"
+      >
+        {actionLabel}
+        <ArrowUpRight className="w-3 h-3" />
+      </button>
+    )}
+  </div>
+);
 
 export const DashboardOverview = ({
   streakEngine,
@@ -26,59 +86,57 @@ export const DashboardOverview = ({
   profile,
   onOpenProfile
 }) => {
-  const completedHabitsCount = habits.filter(h => h.completed).length;
+  const completedHabitsCount = habits.filter((h) => h.completed).length;
   const totalHabitsCount = habits.length;
   const habitCompletionRate = totalHabitsCount > 0 ? Math.round((completedHabitsCount / totalHabitsCount) * 100) : 0;
 
   const stepProgress = Math.min(100, Math.round((fitness.stepsToday / fitness.stepGoal) * 100));
   const studyProgress = Math.min(100, Math.round((study.focusBlocksToday / study.dailyBlockTarget) * 100));
-  const proteinProgress = Math.min(100, Math.round((nutrition.meals.reduce((acc, m) => acc + (m.protein || 0), 0) / nutrition.proteinGoal) * 100));
+  const totalProtein = nutrition.meals.reduce((acc, m) => acc + (m.protein || 0), 0);
+  const proteinProgress = Math.min(100, Math.round((totalProtein / nutrition.proteinGoal) * 100));
   const calorieConsumed = nutrition.meals.reduce((acc, m) => acc + (m.calories || 0), 0);
+  const calorieProgress = Math.min(100, Math.round((calorieConsumed / nutrition.calorieGoal) * 100));
+  const workoutMinutes = fitness.workouts.reduce((acc, w) => acc + (w.duration || 0), 0);
+  const distanceKm = ((fitness.stepsToday * 0.75) / 1000).toFixed(1);
+
+  const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
   return (
-    <section id="dashboard" className="w-full pt-8 pb-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        
-        {/* Welcome & University Student Hero Banner (Reflecting Reference Image Aesthetics) */}
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-[#0F172A] text-white p-6 sm:p-8 border border-slate-800 shadow-card-dark">
-          {/* Subtle Ambient Radial Highlights */}
-          <div className="absolute top-0 right-0 -mt-12 -mr-12 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-1/3 -mb-12 w-80 h-80 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none" />
+    <section id="dashboard" className="w-full pt-10 pb-4 scroll-mt-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
 
-          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        {/* Identity + overall score */}
+        <div className="relative overflow-hidden rounded-3xl border border-black/5 dark:border-white/10 bg-[#FAF9F5] dark:bg-[#1F221D]">
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.03)_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:64px_64px] pointer-events-none" />
+          <div className="relative p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="flex items-start sm:items-center gap-4 sm:gap-6">
-              <button 
-                onClick={onOpenProfile}
-                className="relative group focus:outline-none"
-              >
-                <img 
-                  src={profile.avatar} 
+              <button onClick={onOpenProfile} className="relative group shrink-0" aria-label="Open profile">
+                <img
+                  src={profile.avatar}
                   alt={profile.name}
-                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover ring-4 ring-emerald-500/40 shadow-glow-emerald group-hover:scale-105 transition-transform" 
+                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-amber-400/60 group-hover:border-amber-400 transition-colors"
                 />
-                <div className="absolute -bottom-1 -right-1 p-1 bg-emerald-500 text-slate-950 rounded-full shadow">
+                <span className="absolute -bottom-1.5 -right-1.5 p-1 rounded-md bg-sage text-charcoal">
                   <Award className="w-3.5 h-3.5 stroke-[2.5]" />
-                </div>
+                </span>
               </button>
 
-              <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-                    {profile.name}
-                  </h2>
-                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-semibold">
-                    Junior • Term 2
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2 mb-2">
+                  <h2 id="dashboard-title" tabIndex={-1} className="font-display text-2xl sm:text-3xl uppercase tracking-wide text-charcoal dark:text-ivory leading-none outline-none focus-visible:ring-2 focus-visible:ring-sage-deep">{profile.name}</h2>
+                  <span className="px-2 py-0.5 rounded-md bg-sage/15 text-sage-deep dark:text-sage-mid border border-amber-400/30 text-[11px] font-mono font-bold uppercase tracking-[0.12em]">
+                    {profile.year?.split('—')[0]?.trim() || 'Student'}
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-xs font-semibold hidden sm:inline-block">
-                    GPA: {profile.stats.gpa}
+                  <span className="px-2 py-0.5 rounded-md bg-slate-900/5 dark:bg-white/5 text-charcoal/60 dark:text-ivory/75 border border-black/5 dark:border-white/10 text-[11px] font-mono font-bold uppercase tracking-[0.12em]">
+                    GPA {profile.stats?.gpa}
                   </span>
                 </div>
-                <p className="text-xs sm:text-sm text-slate-300">
-                  {profile.major} • <span className="text-slate-400">{profile.university}</span>
+                <p className="text-sm text-charcoal/60 dark:text-ivory/75 truncate">
+                  {profile.major} <span className="text-charcoal/60 dark:text-ivory/75">· {profile.university}</span>
                 </p>
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {profile.tags.map((tag) => (
-                    <span key={tag} className="text-[11px] font-mono text-emerald-400/90 bg-emerald-950/40 px-2 py-0.5 rounded-md border border-emerald-800/40">
+                <div className="flex flex-wrap gap-1.5 pt-2">
+                  {(profile.tags || []).map((tag) => (
+                    <span key={tag} className="text-[11px] font-mono text-charcoal/60 dark:text-ivory/60 border border-black/10 dark:border-white/10 rounded px-1.5 py-0.5">
                       {tag}
                     </span>
                   ))}
@@ -86,126 +144,102 @@ export const DashboardOverview = ({
               </div>
             </div>
 
-            {/* Quick Completion Gauge */}
-            <div className="flex items-center gap-4 bg-white/5 backdrop-blur-md px-5 py-4 rounded-2xl border border-white/10 self-stretch sm:self-auto justify-between sm:justify-start">
+            <div className="flex items-center gap-5 rounded-2xl border border-black/5 dark:border-white/10 bg-stone-soft/60 dark:bg-charcoal px-5 py-4 self-stretch lg:self-auto justify-between sm:justify-start">
               <div>
-                <div className="text-xs text-slate-400 font-medium">Daily Completion</div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-white flex items-baseline gap-1">
-                  <span>{overallProgress}%</span>
-                  <span className="text-xs font-semibold text-emerald-400">On Target</span>
+                <div className="label-mono mb-1">Daily completion</div>
+                <div className="flex items-baseline gap-2">
+                  <span className="font-display text-4xl sm:text-5xl text-charcoal dark:text-ivory leading-none">{overallProgress}%</span>
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-sage-deep dark:text-sage-mid font-bold">
+                    {overallProgress >= 80 ? 'On target' : 'Building'}
+                  </span>
                 </div>
-                <div className="text-[11px] text-slate-400 mt-0.5">
-                  {completedHabitsCount}/{totalHabitsCount} tasks • {study.focusBlocksToday} blocks done
+                <div className="text-[11px] font-mono text-charcoal/60 dark:text-ivory/60 mt-1.5">
+                  {completedHabitsCount}/{totalHabitsCount} tasks · {study.focusBlocksToday} blocks
                 </div>
               </div>
-              
-              {/* Circular Gauge Preview */}
-              <div className="relative w-14 h-14 flex items-center justify-center">
-                <svg className="w-14 h-14 -rotate-90" viewBox="0 0 36 36">
-                  <path
-                    className="text-slate-700/60"
-                    strokeWidth="3.5"
-                    stroke="currentColor"
-                    fill="none"
-                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                  />
-                  <path
-                    className="text-emerald-400"
-                    strokeDasharray={`${overallProgress}, 100`}
-                    strokeWidth="3.5"
-                    strokeLinecap="round"
-                    stroke="currentColor"
-                    fill="none"
-                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                  />
-                </svg>
-                <Zap className="w-5 h-5 text-emerald-400 absolute fill-emerald-400/30" />
-              </div>
+              <ProgressRing
+                value={overallProgress}
+                size={68}
+                stroke={5}
+                className="text-charcoal/10 dark:text-ivory/10"
+                trackClass="text-charcoal/10 dark:text-ivory/10"
+                ringClass="text-sage-mid"
+              />
             </div>
           </div>
         </div>
 
-        {/* STREAK ENGINE & GRACE DAY CONCEPT CARD */}
+        {/* Streak engine + grace days */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Main Streak Counter & History */}
-          <div className="lg:col-span-8 bg-white dark:bg-[#111827] rounded-3xl p-6 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-card-soft">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100 dark:border-slate-800">
+          <div className="lg:col-span-8 rounded-3xl border border-black/5 dark:border-white/10 bg-[#FAF9F5] dark:bg-[#1F221D] p-6 sm:p-7">
+            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-5 pb-6 border-b border-black/5 dark:border-white/10">
               <div className="flex items-center gap-3.5">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 to-emerald-500 p-0.5 shadow-glow-emerald">
-                  <div className="w-full h-full bg-slate-900 rounded-[14px] flex items-center justify-center">
-                    <Flame className="w-6 h-6 text-emerald-400 fill-emerald-400 animate-bounce" style={{ animationDuration: '2s' }} />
-                  </div>
+                <div className="w-12 h-12 rounded-xl bg-sage flex items-center justify-center shrink-0">
+                  <Flame className="w-6 h-6 text-charcoal fill-slate-950" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <span>Active Streak Engine</span>
-                    <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-mono">
-                      Level 4
-                    </span>
-                  </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Calculated daily across study focus, academic checklists & nutrition targets.
-                  </p>
+                  <h3 className="font-display text-xl uppercase tracking-wide text-charcoal dark:text-ivory leading-none">Streak engine</h3>
+                  <p className="text-xs text-charcoal/60 dark:text-ivory/60 mt-1.5">Study, movement and nutrition held together by one daily chain.</p>
                 </div>
               </div>
 
-              {/* Big Streak Numbers */}
               <div className="flex items-center gap-6">
                 <div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400 uppercase font-mono">Current</div>
-                  <div className="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                    <span>{streakEngine.currentStreak}</span>
-                    <span className="text-sm font-semibold text-slate-400">Days</span>
+                  <div className="label-mono mb-1">Current</div>
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="font-display text-3xl text-sage-deep dark:text-sage-mid leading-none">{streakEngine.currentStreak}</span>
+                    <span className="text-[11px] font-mono uppercase text-charcoal/60 dark:text-ivory/60">days</span>
                   </div>
                 </div>
-                <div className="w-px h-8 bg-slate-200 dark:bg-slate-700" />
+                <div className="w-px h-9 bg-black/10 dark:bg-white/10" />
                 <div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400 uppercase font-mono">Personal Best</div>
-                  <div className="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400 flex items-center gap-1">
-                    <span>{streakEngine.bestStreak}</span>
-                    <span className="text-sm font-semibold text-slate-400">Days</span>
+                  <div className="label-mono mb-1">Best</div>
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="font-display text-3xl text-charcoal dark:text-ivory leading-none">{streakEngine.bestStreak}</span>
+                    <span className="text-[11px] font-mono uppercase text-charcoal/60 dark:text-ivory/60">days</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Streak Calendar / 7-Day Consistency Visualization */}
             <div className="pt-6">
-              <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-3">
-                <span className="font-semibold text-slate-700 dark:text-slate-300">Last 7 Days Consistency Heatmap</span>
-                <span className="text-[11px] font-mono">1 Grace Day Protected On Thursday</span>
+              <div className="flex items-center justify-between mb-3">
+                <span className="label-mono">Last 7 days</span>
+                <span className="flex items-center gap-1.5 text-[11px] font-mono text-charcoal/60 dark:text-ivory/60">
+                  <CalendarDays className="w-3.5 h-3.5 text-sage-deep" />
+                  1 grace day used
+                </span>
               </div>
 
-              <div className="grid grid-cols-7 gap-2 sm:gap-3">
-                {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Today'].map((day, idx) => {
+              <div className="grid grid-cols-7 gap-2">
+                {days.map((day, idx) => {
                   const isToday = idx === 6;
-                  const isGraceDay = idx === 4; // Thursday
-                  const isCompleted = streakEngine.streakHistory[idx] || isToday;
-
+                  const isGraceDay = idx === 4;
+                  const isCompleted = Boolean(streakEngine.streakHistory?.[idx]) || isToday;
                   return (
-                    <div 
-                      key={day} 
-                      className={`flex flex-col items-center p-3 rounded-2xl border text-center transition-all ${
+                    <div
+                      key={day}
+                      className={`rounded-xl border p-2.5 sm:p-3 text-center transition-colors ${
                         isGraceDay
-                          ? 'bg-amber-50/80 border-amber-300 dark:bg-amber-950/40 dark:border-amber-800'
+                          ? 'bg-sage/10 border-amber-400/40'
                           : isCompleted
-                          ? 'bg-emerald-50/80 border-emerald-300 dark:bg-emerald-950/40 dark:border-emerald-800'
-                          : 'bg-slate-50 border-slate-200 dark:bg-slate-800/40 dark:border-slate-800'
+                          ? 'bg-sage-deep/10 border-sage-deep/30'
+                          : 'bg-slate-900/[0.03] dark:bg-white/[0.03] border-black/5 dark:border-white/10'
                       }`}
                     >
-                      <span className="text-xs font-semibold text-slate-600 dark:text-slate-400 mb-2">{day}</span>
-                      <div className="my-1">
+                      <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-charcoal/60 dark:text-ivory/60 mb-2">{day}</div>
+                      <div className="flex items-center justify-center h-6">
                         {isGraceDay ? (
-                          <Shield className="w-6 h-6 text-amber-500 fill-amber-500/30" />
+                          <Shield className="w-5 h-5 text-sage-deep" />
                         ) : isCompleted ? (
-                          <Flame className="w-6 h-6 text-emerald-500 fill-emerald-500" />
+                          <Flame className="w-5 h-5 text-sage-deep fill-sage-deep/80" />
                         ) : (
-                          <div className="w-6 h-6 rounded-full border-2 border-dashed border-slate-300 dark:border-slate-600" />
+                          <div className="w-4 h-4 rounded-full border-2 border-dashed border-charcoal/20 dark:border-white/25" />
                         )}
                       </div>
-                      <span className="text-[10px] font-mono mt-1 font-medium text-slate-500 dark:text-slate-400">
-                        {isGraceDay ? 'Grace Day' : isCompleted ? 'Completed' : 'Pending'}
-                      </span>
+                      <div className="text-[11px] font-mono uppercase tracking-wider text-charcoal/60 dark:text-ivory/75 mt-2">
+                        {isGraceDay ? 'Grace' : isCompleted ? 'Held' : 'Open'}
+                      </div>
                     </div>
                   );
                 })}
@@ -213,191 +247,153 @@ export const DashboardOverview = ({
             </div>
           </div>
 
-          {/* Grace Days Engine Concept Card (Amber Theme as specified) */}
-          <div className="lg:col-span-4 bg-gradient-to-br from-amber-50/90 via-white to-amber-50/40 dark:from-[#1A150B] dark:via-[#111827] dark:to-[#18140E] rounded-3xl p-6 sm:p-7 border border-amber-200/80 dark:border-amber-900/60 shadow-card-soft flex flex-col justify-between">
+          <div className="lg:col-span-4 rounded-3xl border border-amber-400/30 dark:border-amber-400/20 bg-sage-soft/60 dark:bg-sage/10 p-6 sm:p-7 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-2">
-                  <div className="p-2 rounded-xl bg-amber-500/20 text-amber-600 dark:text-amber-400">
-                    <Shield className="w-5 h-5 fill-amber-500/20" />
-                  </div>
-                  <h4 className="text-base font-bold text-slate-900 dark:text-white">
-                    Grace-Day Engine
-                  </h4>
+              <div className="flex items-center justify-between mb-5">
+                <div className="flex items-center gap-2.5">
+                  <span className="p-2 rounded-lg bg-sage/20 text-sage-deep dark:text-sage-mid">
+                    <Shield className="w-5 h-5" />
+                  </span>
+                  <h4 className="font-display text-lg uppercase tracking-wide text-charcoal dark:text-ivory leading-none">Grace days</h4>
                 </div>
-                <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border border-amber-300/80 dark:border-amber-800">
-                  {streakEngine.graceDaysAvailable} Left
+                <span className="px-2 py-0.5 rounded-md bg-sage text-charcoal text-[11px] font-mono font-bold">
+                  {streakEngine.graceDaysAvailable} LEFT
                 </span>
               </div>
 
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-                University life has midterm exams, project crunches, and sick days. 
-                <strong className="text-amber-700 dark:text-amber-400"> Grace Days</strong> prevent accidental streak resets, keeping motivation intact without demoralizing punishment.
+              <p className="text-xs leading-relaxed text-charcoal/60 dark:text-ivory/75 mb-5">
+                Midterms, project crunches, sick days. Grace days freeze the chain instead of resetting it.
               </p>
 
-              {/* Status Breakdown */}
-              <div className="space-y-2.5 p-3.5 rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-amber-200/60 dark:border-amber-900/40 text-xs">
+              <div className="space-y-2.5 rounded-xl border border-amber-400/25 dark:border-amber-400/15 bg-white/70 dark:bg-black/20 p-3.5 text-xs font-mono">
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-500 dark:text-slate-400">Available Shields:</span>
-                  <span className="font-bold text-amber-600 dark:text-amber-400 font-mono">
-                    {streakEngine.graceDaysAvailable} Shields
+                  <span className="text-charcoal/60 dark:text-ivory/60">Available</span>
+                  <span className="font-bold text-sage-deep dark:text-sage-mid">{streakEngine.graceDaysAvailable} shields</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-charcoal/60 dark:text-ivory/60">Today</span>
+                  <span className={`font-bold ${streakEngine.shieldActive ? 'text-sage-deep dark:text-sage-mid' : 'text-charcoal/60 dark:text-ivory/60'}`}>
+                    {streakEngine.shieldActive ? 'ACTIVE' : 'DORMANT'}
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-500 dark:text-slate-400">Shield Status Today:</span>
-                  <span className={`font-semibold ${streakEngine.shieldActive ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-500'}`}>
-                    {streakEngine.shieldActive ? '● Active Protection' : '○ Dormant'}
-                  </span>
+                  <span className="text-charcoal/60 dark:text-ivory/60">Used this month</span>
+                  <span className="text-charcoal/75 dark:text-ivory/75">{streakEngine.graceDaysUsed}</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-500 dark:text-slate-400">Monthly Refill:</span>
-                  <span className="font-mono text-slate-700 dark:text-slate-300">1st of Month (+2)</span>
+                  <span className="text-charcoal/60 dark:text-ivory/60">Refill</span>
+                  <span className="text-charcoal/75 dark:text-ivory/75">1st (+2)</span>
                 </div>
               </div>
             </div>
 
-            {/* Action Toggle */}
-            <div className="mt-6 pt-4 border-t border-amber-200/60 dark:border-amber-900/40">
-              <button
-                onClick={() => {
-                  sounds.playAlert();
-                  onToggleGraceShield();
-                }}
-                className={`w-full py-2.5 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 ${
-                  streakEngine.shieldActive 
-                    ? 'bg-amber-500 hover:bg-amber-600 text-white shadow-glow-amber' 
-                    : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:bg-slate-50'
-                }`}
-              >
-                <Shield className="w-4 h-4" />
-                <span>{streakEngine.shieldActive ? 'Streak Shield Is Engaged' : 'Engage Grace Shield For Today'}</span>
-              </button>
-            </div>
+            <button
+              onClick={() => {
+                sounds.playAlert();
+                onToggleGraceShield();
+              }}
+              className={`mt-6 w-full py-3 px-4 rounded-xl text-xs font-bold uppercase tracking-[0.12em] transition-all flex items-center justify-center gap-2 ${
+                streakEngine.shieldActive
+                  ? 'bg-sage hover:bg-sage-mid text-charcoal'
+                  : 'bg-charcoal dark:bg-ivory text-white dark:text-charcoal hover:bg-slate-800 dark:hover:bg-slate-200'
+              }`}
+            >
+              <Shield className="w-4 h-4" />
+              <span>{streakEngine.shieldActive ? 'Shield engaged' : 'Protect today'}</span>
+            </button>
           </div>
         </div>
 
-        {/* 4 CORE EXECUTIVE DASHBOARD METRIC TILES */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {/* Card 1: Study Blocks */}
-          <div className="bg-white dark:bg-[#111827] rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-card-soft hover:border-indigo-400/50 transition-all group">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider font-mono">
-                Study Blocks
-              </span>
-              <div className="p-2 rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/70 dark:text-indigo-400 group-hover:scale-110 transition-transform">
-                <Clock className="w-4 h-4" />
+        {/* Metric tiles */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <MetricTile
+            eyebrow="Study blocks"
+            icon={Clock}
+            tone={{ iconBg: 'bg-sage/15', icon: 'text-sage-deep dark:text-sage-mid', bar: 'bg-sage', text: 'text-sage-deep dark:text-sage-mid' }}
+            value={`${study.focusBlocksToday}/${study.dailyBlockTarget}`}
+            sub={`${study.totalMinutesToday} min`}
+            percent={studyProgress}
+            foot="Daily focus quota"
+            footValue={`${studyProgress}%`}
+            actionLabel="Open pomodoro"
+            onAction={() => document.getElementById('pomodoro')?.scrollIntoView({ behavior: 'smooth' })}
+          />
+
+          <MetricTile
+            eyebrow="Habits"
+            icon={CheckCircle2}
+            tone={{ iconBg: 'bg-sage-deep/15', icon: 'text-sage-deep dark:text-sage-mid', bar: 'bg-sage-deep', text: 'text-sage-deep dark:text-sage-mid' }}
+            value={`${completedHabitsCount}/${totalHabitsCount}`}
+            sub="done"
+            percent={habitCompletionRate}
+            foot="Academic checklist"
+            footValue={`${habitCompletionRate}%`}
+            actionLabel="Open habits"
+            onAction={() => document.getElementById('habits')?.scrollIntoView({ behavior: 'smooth' })}
+          />
+
+          <MetricTile
+            eyebrow="Steps"
+            icon={Footprints}
+            tone={{ iconBg: 'bg-sage-mid/15', icon: 'text-sage-deep dark:text-sage-mid', bar: 'bg-sage-mid', text: 'text-sage-deep dark:text-sage-mid' }}
+            value={fitness.stepsToday.toLocaleString()}
+            sub={`/ ${fitness.stepGoal.toLocaleString()}`}
+            percent={stepProgress}
+            foot={`${distanceKm} km walked`}
+            footValue={`${stepProgress}%`}
+            actionLabel="Open fitness"
+            onAction={() => document.getElementById('fitness')?.scrollIntoView({ behavior: 'smooth' })}
+          />
+
+          <MetricTile
+            eyebrow="Nutrition"
+            icon={Utensils}
+            tone={{ iconBg: 'bg-charcoal/15', icon: 'text-charcoal/80 dark:text-ivory/80', bar: 'bg-charcoal', text: 'text-charcoal/80 dark:text-ivory/80' }}
+            value={calorieConsumed}
+            sub={`/ ${nutrition.calorieGoal} kcal`}
+            percent={calorieProgress}
+            foot={`${totalProtein}g protein · ${proteinProgress}%`}
+            footValue={`${calorieProgress}%`}
+            actionLabel="Open nutrition"
+            onAction={() => document.getElementById('nutrition')?.scrollIntoView({ behavior: 'smooth' })}
+          />
+        </div>
+
+        {/* Secondary strip: workout + today's shape */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+          <div className="rounded-2xl border border-black/5 dark:border-white/10 bg-[#FAF9F5] dark:bg-[#1F221D] p-5 flex items-center gap-4">
+            <span className="p-2.5 rounded-lg bg-sage/15 text-sage-deep dark:text-sage-mid">
+              <Activity className="w-5 h-5" />
+            </span>
+            <div className="min-w-0">
+              <div className="label-mono">Movement</div>
+              <div className="font-display text-xl text-charcoal dark:text-ivory leading-none mt-1.5">
+                {workoutMinutes} <span className="text-xs font-mono uppercase text-charcoal/50">min logged</span>
               </div>
-            </div>
-            <div className="flex items-baseline gap-2 mb-2">
-              <span className="text-2xl font-extrabold text-slate-900 dark:text-white">
-                {study.focusBlocksToday} / {study.dailyBlockTarget}
-              </span>
-              <span className="text-xs text-indigo-600 dark:text-indigo-400 font-semibold">
-                ({study.totalMinutesToday} mins)
-              </span>
-            </div>
-            {/* Progress Bar */}
-            <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2 overflow-hidden">
-              <div 
-                className="bg-indigo-600 h-2 rounded-full transition-all duration-500" 
-                style={{ width: `${studyProgress}%` }}
-              />
-            </div>
-            <div className="mt-2.5 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
-              <span>Target: 150m Focus</span>
-              <span className="font-semibold text-indigo-600 dark:text-indigo-400">{studyProgress}%</span>
             </div>
           </div>
 
-          {/* Card 2: Academic Checklist Progress */}
-          <div className="bg-white dark:bg-[#111827] rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-card-soft hover:border-emerald-400/50 transition-all group">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider font-mono">
-                Habits & Tasks
-              </span>
-              <div className="p-2 rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-400 group-hover:scale-110 transition-transform">
-                <CheckCircle2 className="w-4 h-4" />
+          <div className="rounded-2xl border border-black/5 dark:border-white/10 bg-[#FAF9F5] dark:bg-[#1F221D] p-5 flex items-center gap-4">
+            <span className="p-2.5 rounded-lg bg-sage-deep/15 text-sage-deep dark:text-sage-mid">
+              <Zap className="w-5 h-5" />
+            </span>
+            <div className="min-w-0">
+              <div className="label-mono">Focus minutes</div>
+              <div className="font-display text-xl text-charcoal dark:text-ivory leading-none mt-1.5">
+                {study.totalMinutesToday} <span className="text-xs font-mono uppercase text-charcoal/50">min today</span>
               </div>
-            </div>
-            <div className="flex items-baseline gap-2 mb-2">
-              <span className="text-2xl font-extrabold text-slate-900 dark:text-white">
-                {completedHabitsCount} / {totalHabitsCount}
-              </span>
-              <span className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">
-                Completed
-              </span>
-            </div>
-            <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2 overflow-hidden">
-              <div 
-                className="bg-emerald-500 h-2 rounded-full transition-all duration-500" 
-                style={{ width: `${habitCompletionRate}%` }}
-              />
-            </div>
-            <div className="mt-2.5 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
-              <span>Daily Routine</span>
-              <span className="font-semibold text-emerald-600 dark:text-emerald-400">{habitCompletionRate}%</span>
             </div>
           </div>
 
-          {/* Card 3: Fitness & Steps */}
-          <div className="bg-white dark:bg-[#111827] rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-card-soft hover:border-amber-400/50 transition-all group">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider font-mono">
-                Steps & Cardio
-              </span>
-              <div className="p-2 rounded-xl bg-amber-50 text-amber-600 dark:bg-amber-950/70 dark:text-amber-400 group-hover:scale-110 transition-transform">
-                <Footprints className="w-4 h-4" />
+          <div className="rounded-2xl border border-black/5 dark:border-white/10 bg-[#FAF9F5] dark:bg-[#1F221D] p-5 flex items-center gap-4">
+            <span className="p-2.5 rounded-lg bg-charcoal/15 text-charcoal/80 dark:text-ivory/80">
+              <Utensils className="w-5 h-5" />
+            </span>
+            <div className="min-w-0">
+              <div className="label-mono">Meals logged</div>
+              <div className="font-display text-xl text-charcoal dark:text-ivory leading-none mt-1.5">
+                {nutrition.meals.length} <span className="text-xs font-mono uppercase text-charcoal/50">today</span>
               </div>
-            </div>
-            <div className="flex items-baseline gap-2 mb-2">
-              <span className="text-2xl font-extrabold text-slate-900 dark:text-white">
-                {fitness.stepsToday.toLocaleString()}
-              </span>
-              <span className="text-xs text-slate-400 font-semibold">
-                / {fitness.stepGoal.toLocaleString()}
-              </span>
-            </div>
-            <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2 overflow-hidden">
-              <div 
-                className="bg-amber-500 h-2 rounded-full transition-all duration-500" 
-                style={{ width: `${stepProgress}%` }}
-              />
-            </div>
-            <div className="mt-2.5 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
-              <span>{Math.round((fitness.stepsToday * 0.75) / 1000 * 10) / 10} km walked</span>
-              <span className="font-semibold text-amber-600 dark:text-amber-400">{stepProgress}%</span>
-            </div>
-          </div>
-
-          {/* Card 4: Nutrition & Fuel */}
-          <div className="bg-white dark:bg-[#111827] rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-card-soft hover:border-emerald-400/50 transition-all group">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider font-mono">
-                Fuel & Nutrition
-              </span>
-              <div className="p-2 rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-400 group-hover:scale-110 transition-transform">
-                <Utensils className="w-4 h-4" />
-              </div>
-            </div>
-            <div className="flex items-baseline gap-2 mb-2">
-              <span className="text-2xl font-extrabold text-slate-900 dark:text-white">
-                {calorieConsumed}
-              </span>
-              <span className="text-xs text-slate-400 font-semibold">
-                / {nutrition.calorieGoal} kcal
-              </span>
-            </div>
-            <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2 overflow-hidden">
-              <div 
-                className="bg-emerald-500 h-2 rounded-full transition-all duration-500" 
-                style={{ width: `${Math.min(100, Math.round((calorieConsumed / nutrition.calorieGoal) * 100))}%` }}
-              />
-            </div>
-            <div className="mt-2.5 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
-              <span>{nutrition.calorieGoal - calorieConsumed} kcal remaining</span>
-              <span className="font-semibold text-emerald-600 dark:text-emerald-400">
-                {nutrition.meals.reduce((acc, m) => acc + (m.protein || 0), 0)}g Prot
-              </span>
             </div>
           </div>
         </div>

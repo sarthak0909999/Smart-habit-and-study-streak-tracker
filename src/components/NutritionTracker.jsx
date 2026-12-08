@@ -140,18 +140,18 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
   });
 
   return (
-    <div id="nutrition" className="bg-white dark:bg-[#111827] rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-card-soft">
+    <div id="nutrition" className="bg-[#FAF9F5] dark:bg-[#1F221D] rounded-3xl p-6 sm:p-8 border border-charcoal/[0.08] dark:border-white/[0.08] shadow-card-soft">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100 dark:border-slate-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-charcoal/[0.07] dark:border-white/[0.08]">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-2xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-400">
+          <div className="p-2.5 rounded-2xl bg-sage-soft text-sage-deep dark:bg-sage/15 dark:text-sage-mid">
             <Utensils className="w-6 h-6" />
           </div>
           <div>
-            <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+            <h3 className="text-xl font-bold text-charcoal dark:text-ivory">
               Diet & Nutrition Monitor
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-charcoal/60 dark:text-ivory/60">
               Macronutrient tracking, high-protein fuel, and smart student meals.
             </p>
           </div>
@@ -162,7 +162,7 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
             sounds.playClick();
             setShowCustomForm(!showCustomForm);
           }}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-glow-indigo transition-all self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-charcoal hover:bg-sage-deep text-white text-xs font-semibold shadow-card transition-all self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>{showCustomForm ? 'Close Form' : 'Custom Meal Entry'}</span>
@@ -174,58 +174,58 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
         {/* Calories Card */}
         <div className="p-4 rounded-2xl bg-slate-900 text-white border border-slate-800 shadow-card-dark">
           <div className="flex items-center justify-between mb-2">
-            <div className="p-2 rounded-xl bg-orange-500/20 text-orange-400">
+            <div className="p-2 rounded-xl bg-charcoal/20 text-orange-400">
               <Flame className="w-4 h-4 fill-orange-400" />
             </div>
-            <span className="text-[11px] font-mono font-semibold text-slate-400">
+            <span className="text-[11px] font-mono font-semibold text-charcoal/50">
               {calProgress}%
             </span>
           </div>
-          <div className="text-xs text-slate-400 font-medium">Calories</div>
+          <div className="text-xs text-charcoal/50 font-medium">Calories</div>
           <div className="text-xl sm:text-2xl font-extrabold font-mono mt-0.5 text-white">
-            {totalCalories} <span className="text-xs font-normal text-slate-400">/ {nutrition.calorieGoal} kcal</span>
+            {totalCalories} <span className="text-xs font-normal text-charcoal/50">/ {nutrition.calorieGoal} kcal</span>
           </div>
           {/* Bar */}
           <div className="w-full bg-slate-800 rounded-full h-1.5 mt-2.5">
-            <div className="bg-orange-500 h-1.5 rounded-full" style={{ width: `${calProgress}%` }} />
+            <div className="bg-charcoal h-1.5 rounded-full" style={{ width: `${calProgress}%` }} />
           </div>
         </div>
 
         {/* Protein Card (Hero Focus) */}
         <div className="p-4 rounded-2xl bg-slate-900 text-white border border-slate-800 shadow-card-dark">
           <div className="flex items-center justify-between mb-2">
-            <div className="p-2 rounded-xl bg-emerald-500/20 text-emerald-400">
+            <div className="p-2 rounded-xl bg-sage-deep/20 text-emerald-400">
               <Beef className="w-4 h-4" />
             </div>
             <span className="text-[11px] font-mono font-semibold text-emerald-400">
               {protProgress}%
             </span>
           </div>
-          <div className="text-xs text-slate-400 font-medium">Proteins</div>
+          <div className="text-xs text-charcoal/50 font-medium">Proteins</div>
           <div className="text-xl sm:text-2xl font-extrabold font-mono mt-0.5 text-emerald-400">
-            {totalProtein}g <span className="text-xs font-normal text-slate-400">/ {nutrition.proteinGoal}g target</span>
+            {totalProtein}g <span className="text-xs font-normal text-charcoal/50">/ {nutrition.proteinGoal}g target</span>
           </div>
           <div className="w-full bg-slate-800 rounded-full h-1.5 mt-2.5">
-            <div className="bg-emerald-400 h-1.5 rounded-full" style={{ width: `${protProgress}%` }} />
+            <div className="bg-sage-mid h-1.5 rounded-full" style={{ width: `${protProgress}%` }} />
           </div>
         </div>
 
         {/* Carbs Card */}
         <div className="p-4 rounded-2xl bg-slate-900 text-white border border-slate-800 shadow-card-dark">
           <div className="flex items-center justify-between mb-2">
-            <div className="p-2 rounded-xl bg-amber-500/20 text-amber-400">
+            <div className="p-2 rounded-xl bg-sage-deep/20 text-sage-mid">
               <Apple className="w-4 h-4" />
             </div>
-            <span className="text-[11px] font-mono font-semibold text-slate-400">
+            <span className="text-[11px] font-mono font-semibold text-charcoal/50">
               {Math.min(100, Math.round((totalCarbs / nutrition.carbsGoal) * 100))}%
             </span>
           </div>
-          <div className="text-xs text-slate-400 font-medium">Carbohydrates</div>
+          <div className="text-xs text-charcoal/50 font-medium">Carbohydrates</div>
           <div className="text-xl sm:text-2xl font-extrabold font-mono mt-0.5 text-white">
-            {totalCarbs}g <span className="text-xs font-normal text-slate-400">/ {nutrition.carbsGoal}g</span>
+            {totalCarbs}g <span className="text-xs font-normal text-charcoal/50">/ {nutrition.carbsGoal}g</span>
           </div>
           <div className="w-full bg-slate-800 rounded-full h-1.5 mt-2.5">
-            <div className="bg-amber-400 h-1.5 rounded-full" style={{ width: `${Math.min(100, (totalCarbs / nutrition.carbsGoal) * 100)}%` }} />
+            <div className="bg-sage h-1.5 rounded-full" style={{ width: `${Math.min(100, (totalCarbs / nutrition.carbsGoal) * 100)}%` }} />
           </div>
         </div>
 
@@ -235,13 +235,13 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
             <div className="p-2 rounded-xl bg-purple-500/20 text-purple-400">
               <Fish className="w-4 h-4" />
             </div>
-            <span className="text-[11px] font-mono font-semibold text-slate-400">
+            <span className="text-[11px] font-mono font-semibold text-charcoal/50">
               {Math.min(100, Math.round((totalFat / nutrition.fatGoal) * 100))}%
             </span>
           </div>
-          <div className="text-xs text-slate-400 font-medium">Healthy Fats</div>
+          <div className="text-xs text-charcoal/50 font-medium">Healthy Fats</div>
           <div className="text-xl sm:text-2xl font-extrabold font-mono mt-0.5 text-white">
-            {totalFat}g <span className="text-xs font-normal text-slate-400">/ {nutrition.fatGoal}g</span>
+            {totalFat}g <span className="text-xs font-normal text-charcoal/50">/ {nutrition.fatGoal}g</span>
           </div>
           <div className="w-full bg-slate-800 rounded-full h-1.5 mt-2.5">
             <div className="bg-purple-400 h-1.5 rounded-full" style={{ width: `${Math.min(100, (totalFat / nutrition.fatGoal) * 100)}%` }} />
@@ -251,30 +251,30 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
 
       {/* Custom Meal Form Modal/Drawer */}
       {showCustomForm && (
-        <form onSubmit={handleCustomSubmit} className="my-6 p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-indigo-100 dark:border-indigo-900/60 space-y-4">
-          <div className="text-xs font-bold text-indigo-700 dark:text-indigo-400 uppercase tracking-wide">
+        <form onSubmit={handleCustomSubmit} className="my-6 p-5 rounded-2xl bg-stone-soft/60 dark:bg-white/[0.06]/70 border border-indigo-100 dark:border-sage/25/60 space-y-4">
+          <div className="text-xs font-bold text-sage-deep dark:text-sage-mid uppercase tracking-wide">
             Add Custom Student Meal / Snack
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1 block">Meal Name</label>
+              <label className="text-[11px] font-semibold text-charcoal/60 dark:text-ivory/75 mb-1 block" htmlFor="meal-name">Meal Name</label>
               <input
                 type="text"
                 required
                 placeholder="e.g. Chipotle Double Chicken Salad"
-                value={mealName}
+                id="meal-name" value={mealName}
                 onChange={(e) => setMealName(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-charcoal/20 dark:border-white/[0.15] bg-[#FAF9F5] dark:bg-[#1F221D] text-charcoal dark:text-ivory"
               />
             </div>
 
             <div>
-              <label className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1 block">Meal Category</label>
+              <label className="text-[11px] font-semibold text-charcoal/60 dark:text-ivory/75 mb-1 block" htmlFor="meal-category">Meal Category</label>
               <select
-                value={mealCategory}
+                id="meal-category" value={mealCategory}
                 onChange={(e) => setMealCategory(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-charcoal/20 dark:border-white/[0.15] bg-[#FAF9F5] dark:bg-[#1F221D] text-charcoal dark:text-ivory"
               >
                 <option value="Breakfast">Breakfast</option>
                 <option value="Lunch">Lunch</option>
@@ -286,39 +286,39 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
 
           <div className="grid grid-cols-4 gap-3">
             <div>
-              <label className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1 block">Calories</label>
+              <label className="text-[11px] font-semibold text-charcoal/60 dark:text-ivory/75 mb-1 block" htmlFor="meal-cal">Calories</label>
               <input
                 type="number"
-                value={calories}
+                id="meal-cal" value={calories}
                 onChange={(e) => setCalories(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-charcoal/20 dark:border-white/[0.15] bg-[#FAF9F5] dark:bg-[#1F221D] text-charcoal dark:text-ivory"
               />
             </div>
             <div>
-              <label className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1 block">Protein (g)</label>
+              <label className="text-[11px] font-semibold text-charcoal/60 dark:text-ivory/75 mb-1 block" htmlFor="meal-prot">Protein (g)</label>
               <input
                 type="number"
-                value={protein}
+                id="meal-prot" value={protein}
                 onChange={(e) => setProtein(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-charcoal/20 dark:border-white/[0.15] bg-[#FAF9F5] dark:bg-[#1F221D] text-charcoal dark:text-ivory"
               />
             </div>
             <div>
-              <label className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1 block">Carbs (g)</label>
+              <label className="text-[11px] font-semibold text-charcoal/60 dark:text-ivory/75 mb-1 block" htmlFor="meal-carbs">Carbs (g)</label>
               <input
                 type="number"
-                value={carbs}
+                id="meal-carbs" value={carbs}
                 onChange={(e) => setCarbs(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-charcoal/20 dark:border-white/[0.15] bg-[#FAF9F5] dark:bg-[#1F221D] text-charcoal dark:text-ivory"
               />
             </div>
             <div>
-              <label className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1 block">Fat (g)</label>
+              <label className="text-[11px] font-semibold text-charcoal/60 dark:text-ivory/75 mb-1 block" htmlFor="meal-fat">Fat (g)</label>
               <input
                 type="number"
-                value={fat}
+                id="meal-fat" value={fat}
                 onChange={(e) => setFat(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-charcoal/20 dark:border-white/[0.15] bg-[#FAF9F5] dark:bg-[#1F221D] text-charcoal dark:text-ivory"
               />
             </div>
           </div>
@@ -327,13 +327,13 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
             <button
               type="button"
               onClick={() => setShowCustomForm(false)}
-              className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
+              className="px-4 py-2 rounded-xl text-xs font-semibold text-charcoal/60 dark:text-ivory/75 hover:bg-slate-200 dark:hover:bg-slate-700"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white"
+              className="px-5 py-2 rounded-xl text-xs font-semibold bg-charcoal hover:bg-sage-deep text-white"
             >
               Log Meal
             </button>
@@ -347,7 +347,7 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
         {/* LEFT: Curated Reference-Inspired Meal Catalog */}
         <div className="lg:col-span-7 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <span className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wide font-mono">
+            <span className="text-xs font-bold text-charcoal/75 dark:text-ivory/75 uppercase tracking-wide font-mono">
               Quick Log Recipe Catalog (1-Click Add)
             </span>
 
@@ -362,8 +362,8 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
                   }}
                   className={`px-2.5 py-1 rounded-xl text-[11px] font-semibold transition-all shrink-0 ${
                     selectedCategory === cat
-                      ? 'bg-emerald-600 text-white shadow-sm'
-                      : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400 hover:bg-slate-200'
+                      ? 'bg-sage-deep text-white shadow-sm'
+                      : 'bg-stone-soft text-charcoal/60 dark:bg-white/[0.06] dark:text-ivory/60 hover:bg-slate-200'
                   }`}
                 >
                   {cat}
@@ -374,13 +374,14 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
 
           {/* Search Box */}
           <div className="relative">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-charcoal/50 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="Search salmon, thai seafood, oatmeal, high-protein recipes..."
+              aria-label="Search recipe catalog"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full pl-10 pr-4 py-2 text-xs rounded-xl border border-charcoal/10 dark:border-white/[0.08] bg-stone-soft/60 dark:bg-[#1F221D] text-charcoal dark:text-ivory/85 focus:outline-none focus:ring-2 focus:ring-sage-deep"
             />
           </div>
 
@@ -389,7 +390,7 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
             {filteredCatalog.map((item) => (
               <div
                 key={item.id}
-                className="p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0B0F19] hover:border-emerald-500/50 transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 group"
+                className="p-3.5 sm:p-4 rounded-2xl border border-charcoal/[0.08] dark:border-white/[0.08] bg-[#FAF9F5] dark:bg-charcoal hover:border-sage-deep/50 transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 group"
               >
                 <div className="flex items-start gap-3.5">
                   <img
@@ -399,28 +400,28 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
                   />
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                      <h4 className="text-sm font-bold text-charcoal dark:text-ivory">
                         {item.name}
                       </h4>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 font-semibold">
+                      <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-sage/15 text-sage-deep dark:text-sage-mid font-semibold">
                         {item.tag}
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2">
+                    <p className="text-[11px] text-charcoal/60 dark:text-ivory/60 line-clamp-2">
                       {item.description}
                     </p>
                     {/* Macro chips */}
                     <div className="flex flex-wrap items-center gap-2 pt-1 font-mono text-[11px]">
-                      <span className="px-2 py-0.5 rounded bg-orange-50 dark:bg-orange-950/60 text-orange-700 dark:text-orange-300 font-semibold">
+                      <span className="px-2 py-0.5 rounded bg-stone-soft dark:bg-white/[0.06]/60 text-orange-700 dark:text-orange-300 font-semibold">
                         {item.calories} kcal
                       </span>
-                      <span className="px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-semibold">
+                      <span className="px-2 py-0.5 rounded bg-sage-soft dark:bg-sage/15/60 text-sage-deep dark:text-sage-mid font-semibold">
                         {item.protein}g protein
                       </span>
-                      <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                      <span className="px-2 py-0.5 rounded bg-stone-soft dark:bg-white/[0.06] text-charcoal/60 dark:text-ivory/60">
                         {item.carbs}g carbs
                       </span>
-                      <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                      <span className="px-2 py-0.5 rounded bg-stone-soft dark:bg-white/[0.06] text-charcoal/60 dark:text-ivory/60">
                         {item.fat}g fat
                       </span>
                     </div>
@@ -429,7 +430,7 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
 
                 <button
                   onClick={() => handleAddPreset(item)}
-                  className="w-full sm:w-auto px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold shadow-sm transition-all shrink-0 flex items-center justify-center gap-1.5"
+                  className="w-full sm:w-auto px-4 py-2 rounded-xl bg-sage-deep hover:bg-charcoal text-white text-xs font-bold shadow-sm transition-all shrink-0 flex items-center justify-center gap-1.5"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Log Meal</span>
@@ -442,24 +443,24 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
         {/* RIGHT: Today's Logged Meals */}
         <div className="lg:col-span-5 space-y-3">
           <div className="flex items-center justify-between pb-1">
-            <span className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wide font-mono">
+            <span className="text-xs font-bold text-charcoal/75 dark:text-ivory/75 uppercase tracking-wide font-mono">
               Today's Logged Meals ({nutrition.meals.length})
             </span>
-            <span className="text-xs text-emerald-600 dark:text-emerald-400 font-mono font-bold">
+            <span className="text-xs text-sage-deep dark:text-sage-mid font-mono font-bold">
               {totalProtein}g Protein / {totalCalories} kcal
             </span>
           </div>
 
           <div className="space-y-3 max-h-[460px] overflow-y-auto pr-1">
             {nutrition.meals.length === 0 ? (
-              <div className="p-8 text-center text-slate-400 dark:text-slate-500 text-xs">
+              <div className="p-8 text-center text-charcoal/60 dark:text-ivory/75 text-xs">
                 No meals logged today. Choose from the recipe catalog or add a custom meal.
               </div>
             ) : (
               nutrition.meals.map((meal) => (
                 <div
                   key={meal.id}
-                  className="p-3.5 rounded-2xl border border-slate-200/70 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 flex items-center justify-between group hover:border-emerald-400/50 transition-all"
+                  className="p-3.5 rounded-2xl border border-charcoal/[0.07] dark:border-white/[0.08] bg-stone-soft/60 dark:bg-white/[0.04] flex items-center justify-between group hover:border-emerald-400/50 transition-all"
                 >
                   <div className="flex items-center gap-3">
                     <img
@@ -469,15 +470,15 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
                     />
                     <div>
                       <div className="flex items-center gap-2">
-                        <h5 className="text-xs font-bold text-slate-900 dark:text-white">
+                        <h5 className="text-xs font-bold text-charcoal dark:text-ivory">
                           {meal.name}
                         </h5>
-                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                        <span className="text-[11px] px-1.5 py-0.5 rounded bg-slate-200 dark:bg-white/[0.06] text-charcoal/60 dark:text-ivory/75">
                           {meal.category}
                         </span>
                       </div>
-                      <div className="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400 font-mono mt-0.5">
-                        <span className="font-semibold text-emerald-600 dark:text-emerald-400">{meal.protein}g P</span>
+                      <div className="flex items-center gap-2 text-[11px] text-charcoal/60 dark:text-ivory/60 font-mono mt-0.5">
+                        <span className="font-semibold text-sage-deep dark:text-sage-mid">{meal.protein}g P</span>
                         <span>•</span>
                         <span>{meal.calories} kcal</span>
                         <span>•</span>
@@ -491,7 +492,7 @@ export const NutritionTracker = ({ nutrition, onAddMeal, onDeleteMeal }) => {
                       sounds.playClick();
                       onDeleteMeal(meal.id);
                     }}
-                    className="opacity-0 group-hover:opacity-100 p-1.5 text-slate-400 hover:text-red-500 transition-all"
+                    className="opacity-0 group-hover:opacity-100 p-1.5 text-charcoal/50 hover:text-red-500 transition-all"
                     title="Remove logged meal"
                   >
                     <Trash2 className="w-4 h-4" />
