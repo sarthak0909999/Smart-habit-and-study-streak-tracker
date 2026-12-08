@@ -39,6 +39,7 @@ export default function App() {
       return false;
     }
   });
+  const [leaderboardFilter, setLeaderboardFilter] = useState('today');
   const [profileModalOpen, setProfileModalOpen] = useState(false);
   const [notification, setNotification] = useState(null);
   const [notificationLog, setNotificationLog] = useState([]);
@@ -113,6 +114,41 @@ export default function App() {
   };
 
   const overallProgress = useMemo(() => calculateOverallProgress(), [data]);
+
+  const LEADERBOARD_FILTERS = [
+    { id: 'today', label: 'Today' },
+    { id: 'week', label: 'This Week' },
+    { id: 'all', label: 'All-Time' },
+  ];
+
+  const formatSteps = (s) => {
+    const n = Math.round(Number(s) || 0);
+    if (n >= 1e6) return `${(n / 1e6).toFixed(1)}m`;
+    if (n >= 1e3) return `${(n / 1e3).toFixed(0)}k`;
+    return String(n);
+  };
+
+  const dynamicLeaderboard = useMemo(() => {
+    const stepSum = data.analytics?.stepHistory?.reduce((a, b) => a + b, 0) ?? 0;
+    const list = data.leaderboard.map((u) => ({ ...u }));
+    const userEntry = list.find((u) => u.isUser);
+    if (userEntry) {
+      userEntry.steps =
+        leaderboardFilter === 'week'
+          ? stepSum
+          : leaderboardFilter === 'today'
+          ? data.fitness.stepsToday
+          : userEntry.steps ?? 0;
+    }
+    list.forEach((u) => {
+      u.stepsFormatted = formatSteps(u.steps ?? 0);
+    });
+    list.sort((a, b) => (b.steps ?? 0) - (a.steps ?? 0));
+    list.forEach((u, i) => {
+      u.rank = i + 1;
+    });
+    return list;
+  }, [data.leaderboard, data.fitness.stepsToday, leaderboardFilter, data.analytics?.stepHistory]);
 
   // Streak & Grace Shield Handler
   const handleToggleGraceShield = () => {
@@ -221,6 +257,35 @@ export default function App() {
       }
     }));
     showNotification(`+${amount.toLocaleString()} steps logged!`);
+  };
+
+  const handleSetSteps = (value) => {
+    const next = Math.max(0, Math.floor(Number(value) || 0));
+    setData((prev) => ({
+      ...prev,
+      fitness: { ...prev.fitness, stepsToday: next }
+    }));
+    showNotification(`Steps updated to ${next.toLocaleString()}`);
+  };
+
+  const handleLogIotSteps = (payload) => {
+    const steps = Math.max(0, Math.floor(Number(payload.steps) || 0));
+    const entry = {
+      id: `iot-${Date.now()}`,
+      deviceName: payload.deviceName || 'Unknown device',
+      deviceId: payload.deviceId || 'iot-device',
+      steps,
+      timestamp: payload.timestamp || new Date().toISOString()
+    };
+    setData((prev) => ({
+      ...prev,
+      fitness: {
+        ...prev.fitness,
+        stepsToday: prev.fitness.stepsToday + steps,
+        iotStepsLog: [entry, ...prev.fitness.iotStepsLog]
+      }
+    }));
+    showNotification(`IoT steps logged: +${steps.toLocaleString()} from ${entry.deviceName}`);
   };
 
   const handleLogWorkout = (workout) => {
@@ -413,9 +478,11 @@ export default function App() {
             analytics={data.analytics}
             streakEngine={data.streakEngine}
             onAddSteps={handleAddSteps}
+            onSetSteps={handleSetSteps}
             onLogWorkout={handleLogWorkout}
             onDeleteWorkout={handleDeleteWorkout}
             onUpdateWorkout={handleUpdateWorkout}
+            onLogIotSteps={handleLogIotSteps}
           />
         </div>
 
@@ -439,7 +506,9 @@ export default function App() {
         {/* Campus Leaderboard (Homage to Reference Image) */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <CampusLeaderboard
-            leaderboard={data.leaderboard}
+            leaderboard={dynamicLeaderboard}
+            filter={leaderboardFilter}
+            setFilter={setLeaderboardFilter}
           />
         </div>
 

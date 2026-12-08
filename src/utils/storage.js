@@ -110,7 +110,8 @@ export const initialStudentData = {
         intensity: "High",
         sets: 16
       }
-    ]
+    ],
+    iotStepsLog: []
   },
   nutrition: {
     calorieGoal: 2300,
@@ -177,9 +178,10 @@ export const initialStudentData = {
       name: "Regina Fly",
       avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80",
       streak: 24,
+      steps: 2300000,
       stepsFormatted: "2.3m",
-      focusScore: 98,
       studyHours: 42.5,
+      focusScore: 98,
       tag: "Pre-Med / Neuroscience",
       isUser: false
     },
@@ -188,6 +190,7 @@ export const initialStudentData = {
       name: "Alex Freedman",
       avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
       streak: 21,
+      steps: 1800000,
       stepsFormatted: "1.8m",
       focusScore: 94,
       studyHours: 38.0,
@@ -199,6 +202,7 @@ export const initialStudentData = {
       name: "Methew Apostol",
       avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
       streak: 19,
+      steps: 1500000,
       stepsFormatted: "1.5m",
       focusScore: 91,
       studyHours: 35.5,
@@ -210,6 +214,7 @@ export const initialStudentData = {
       name: "Emma Richardson (You)",
       avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
       streak: 14,
+      steps: 987000,
       stepsFormatted: "987k",
       focusScore: 89,
       studyHours: 36.4,
@@ -221,6 +226,7 @@ export const initialStudentData = {
       name: "Jordan Rivera",
       avatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80",
       streak: 12,
+      steps: 860000,
       stepsFormatted: "860k",
       focusScore: 85,
       studyHours: 31.0,
