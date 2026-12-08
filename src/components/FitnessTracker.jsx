@@ -50,6 +50,7 @@ export const FitnessTracker = ({ fitness, analytics, streakEngine, onAddSteps, o
   const [iotTimestamp, setIotTimestamp] = useState(new Date().toISOString().slice(0, 16));
   const [editableSteps, setEditableSteps] = useState('');
   const nameInputRef = useRef(null);
+  const autoCloseRef = useRef(null);
 
   const goal = Math.max(1, fitness.stepGoal || 10000);
   const exactPercent = (fitness.stepsToday / goal) * 100;
@@ -83,6 +84,21 @@ export const FitnessTracker = ({ fitness, analytics, streakEngine, onAddSteps, o
     return () => cancelAnimationFrame(raf);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fitness.stepGoal]);
+
+  // Auto-close workout form after 4s so it never stays open forever.
+  useEffect(() => {
+    if (showWorkoutForm) {
+      autoCloseRef.current = setTimeout(() => {
+        setShowWorkoutForm(false);
+        resetForm();
+      }, 4000);
+    } else {
+      if (autoCloseRef.current) clearTimeout(autoCloseRef.current);
+    }
+    return () => {
+      if (autoCloseRef.current) clearTimeout(autoCloseRef.current);
+    };
+  }, [showWorkoutForm]);
 
   const circumference = 2 * Math.PI * 42;
   const dashOffset = circumference - (animatedPercent / 100) * circumference;
