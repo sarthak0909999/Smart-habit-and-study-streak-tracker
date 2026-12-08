@@ -337,11 +337,6 @@ export default function App() {
       {/* Hero */}
       <HeroSection
         onExplore={scrollToDashboard}
-        streakCount={data.streakEngine.currentStreak}
-        focusBlocks={data.study.focusBlocksToday}
-        steps={data.fitness.stepsToday}
-        protein={totalProteinLogged}
-        isDemoData={isDemoData}
         soundEnabled={soundEnabled}
         setSoundEnabled={setSoundEnabled}
       />
