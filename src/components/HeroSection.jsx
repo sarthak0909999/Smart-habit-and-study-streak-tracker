@@ -146,7 +146,7 @@ export const HeroSection = ({ onExplore, streakCount, focusBlocks, steps, protei
 
           {/* Headline */}
           <h1 className="relative font-display uppercase leading-[0.92] tracking-[-0.015em] text-[clamp(3rem,8vw,6rem)] text-[#141413] dark:text-[#F2EFE9]">
-            <span className="block">
+            <span className="block relative">
               <span className="block">BUILD YOUR LIFE.</span>
               <span className="absolute inset-x-0 top-0 bottom-0 flex items-center justify-center pointer-events-none">
                 <CursorDrivenParticleTypography
@@ -161,7 +161,7 @@ export const HeroSection = ({ onExplore, streakCount, focusBlocks, steps, protei
                 />
               </span>
             </span>
-            <span className="block">
+            <span className="block relative">
               <span className="block text-[#6E6A5C] dark:text-[#B3B8AE]">OWN YOUR PROGRESS.</span>
               <span className="absolute inset-x-0 top-0 bottom-0 flex items-center justify-center pointer-events-none">
                 <CursorDrivenParticleTypography
