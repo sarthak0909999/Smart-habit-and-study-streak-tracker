@@ -235,7 +235,7 @@ export const FitnessTracker = ({ fitness, analytics, streakEngine, onAddSteps, o
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-6">
           {/* Steps — refined ring, exact %, clickable detail */}
-          <div className="lg:col-span-5 panel-flat p-6 flex flex-col">
+          <div className="lg:col-span-6 panel-flat p-6 flex flex-col">
             <div className="flex items-center justify-between mb-5">
               <span className="label-mono flex items-center gap-2">
                 <Footprints className="w-4 h-4 text-sage-deep dark:text-sage-mid" /> Daily steps
@@ -366,7 +366,7 @@ export const FitnessTracker = ({ fitness, analytics, streakEngine, onAddSteps, o
             </div>
 
           {/* Right: weekly stats + history + chart */}
-          <div className="lg:col-span-7 flex flex-col gap-5 min-w-0">
+          <div className="lg:col-span-6 flex flex-col gap-5 min-w-0">
             <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">
               {statCards.map((card) => (
                 <div key={card.label} className="panel-flat p-4 transition-transform duration-300 hover:-translate-y-0.5">
