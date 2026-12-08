@@ -130,7 +130,7 @@ export const HeroSection = ({ onExplore, streakCount, focusBlocks, steps, protei
       </div>
 
       {/* Centered hero block */}
-      <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8 py-16">
+      <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 pb-16">
         <div className="flex flex-col items-center gap-8">
           {/* Eyebrow / status badges */}
           <div className="flex flex-wrap items-center justify-center gap-3">
@@ -145,7 +145,7 @@ export const HeroSection = ({ onExplore, streakCount, focusBlocks, steps, protei
           </div>
 
           {/* Headline */}
-          <h1 className="relative font-display uppercase leading-[0.92] tracking-[-0.015em] text-[clamp(3rem,8vw,6rem)] text-[#141413] dark:text-[#F2EFE9]">
+          <h1 className="relative w-full max-w-4xl font-display uppercase leading-[0.92] tracking-[-0.015em] text-[clamp(3rem,8vw,6rem)] text-[#141413] dark:text-[#F2EFE9]">
             <span className="block relative">
               <span className="block">BUILD YOUR LIFE.</span>
               <span className="absolute inset-x-0 top-0 bottom-0 flex items-center justify-center pointer-events-none">

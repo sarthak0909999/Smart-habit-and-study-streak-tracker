@@ -196,7 +196,7 @@ export function CursorDrivenParticleTypography({
   }, [text, fontSize, fontFamily, particleSize, particleDensity, dispersionStrength, returnSpeed, color]);
 
   return (
-    <div ref={containerRef} className={cn('relative w-full h-full', className)}>
+    <div ref={containerRef} className={cn('w-full', className)}>
       <canvas ref={canvasRef} className="block w-full h-full" />
     </div>
   );

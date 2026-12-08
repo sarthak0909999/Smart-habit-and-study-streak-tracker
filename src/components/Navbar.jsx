@@ -112,7 +112,7 @@ export const Navbar = ({
           ))}
         </nav>
 
-        <div className="flex items-center gap-1 sm:gap-1.5">
+        <div className="flex items-center gap-2 shrink-0">
           <div className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-charcoal text-ivory dark:bg-ivory dark:text-charcoal font-mono text-xs font-bold" title="Current streak">
             <Flame className="w-3.5 h-3.5 text-sage" />
             <span>{streakCount}d</span>
