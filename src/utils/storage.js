@@ -1,4 +1,4 @@
-// Storage and State Management for Smart Life & Habit Tracker
+// Storage and State Management for Smart habit and study streak tracker
 
 const STORAGE_KEY = 'smart_life_habit_tracker_v1';
 

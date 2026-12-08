@@ -1,4 +1,4 @@
-# Smart Life & Habit Tracker — University Student Daily OS
+# Smart habit and study streak tracker
 
 A modern, responsive, high-performance web application designed for university students to manage their daily academic routines, Pomodoro study sessions, fitness goals, and high-protein nutrition.
 
@@ -86,7 +86,7 @@ npm run preview -- --port 5173 --host
 ## 📂 Project Structure
 
 ```
-smart-life-tracker/
+smart-habit-study-streak-tracker/
 ├── index.html                  # HTML entry point with dark mode config
 ├── package.json                # Dependencies and scripts
 ├── tailwind.config.js          # Custom color definitions and glow utilities
@@ -115,4 +115,4 @@ smart-life-tracker/
         └── Footer.jsx              # Minimalist SaaS footer
 ```
 
-© 2026 Smart Life & Habit Tracker — Built for University Academic Presentations.
+© 2026 Smart habit and study streak tracker — Built for University Academic Presentations.

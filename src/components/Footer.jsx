@@ -26,7 +26,7 @@ export const Footer = () => {
             </div>
             <div>
               <span className="font-extrabold text-base text-[#141413] dark:text-[#F2EFE9] tracking-tight">
-                Smart Life & Habit Tracker
+                Smart habit and study streak tracker
               </span>
               <p className="text-xs text-[#6E6A5C] dark:text-[#B3B8AE]">
                 The Daily Operating System for High-Performing University Students
