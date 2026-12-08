@@ -67,9 +67,9 @@ export const Navbar = ({
             <Flame className="w-4 h-4 text-charcoal" />
           </span>
           <span className="leading-none">
-            <span className={`font-display text-xl tracking-[-0.02em] ${over ? (isDarkMode ? 'text-ivory' : 'text-charcoal') : 'text-charcoal dark:text-ivory'}`}>Synopsis</span>
+            <span className={`font-display text-xl tracking-[-0.02em] ${over ? (isDarkMode ? 'text-ivory' : 'text-charcoal') : 'text-charcoal dark:text-ivory'}`}>Smart habit and study streak tracker</span>
             <span className={`block font-mono text-[10px] tracking-[0.2em] uppercase mt-1 hidden sm:block ${over ? (isDarkMode ? 'text-ivory/50' : 'text-[#6E6A5C]') : 'text-[--muted]'}`}>
-              Personal life os
+              Smart streak tracker · Daily OS
             </span>
           </span>
         </a>
